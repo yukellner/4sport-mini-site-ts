@@ -182,5 +182,17 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
+
+        // bigger logo on desktop
+@include desktop {
+    :root {
+        --header-height: 96px;
+    }
+
+    .site-brand__logo {
+        height: 76px;
+        max-width: 220px;
+    }
+}
     }
 }
