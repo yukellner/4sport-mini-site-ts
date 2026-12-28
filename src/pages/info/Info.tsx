@@ -11,7 +11,7 @@ export const Info: React.FC<{ event: IEvent,custom: CustomPageModel,  pageHeader
     return (
         <div className="min-height">
             <HeaderTitle titleText={custom.name} />
-            <div className="main-info info-container">
+            <div className="container section--tight main-info">
                 <div className="info-content">
                     <h2>Lorem ipsum dolor sit amet.</h2>
                     Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae neque recusandae dolore laborum tenetur laboriosam nam aspernatur? Nisi dignissimos ea enim quae modi alias deleniti dolorum, aliquam eaque, suscipit dolor!

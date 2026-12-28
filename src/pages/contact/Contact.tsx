@@ -1,6 +1,5 @@
 import { CacheProvider } from "@emotion/react"
 import {
-    Button,
     FormControl,
     FormControlLabel,
     FormLabel,
@@ -8,16 +7,20 @@ import {
     RadioGroup,
     TextField
 } from "@mui/material"
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faCircleInfo, faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons"
 import { HeaderTitle } from "../../components/HeaderTitle"
 import { IEvent } from "../../models/Event"
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import rtlPlugin from 'stylis-plugin-rtl';
 import createCache from '@emotion/cache';
 import { prefixer } from 'stylis';
-import { create } from 'jss';
-import rtl from 'jss-rtl';
-import { jssPreset } from '@mui/styles';
+
+const cacheRtl = createCache({
+    key: 'muirtl',
+    stylisPlugins: [prefixer, rtlPlugin],
+});
 
 export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event, pageHeader }) => {
     const [newForm, setNewForm] = useState(
@@ -31,24 +34,23 @@ export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ eve
         })
 
     const [contentErorr, setContentErorr] = useState(false)
+    const [isSentModalOpen, setIsSentModalOpen] = useState(false)
 
-    const theme = createTheme({
+    const theme = useMemo(() => createTheme({
         direction: 'rtl',
+        shape: {
+            borderRadius: 12
+        },
+        typography: {
+            fontFamily: 'Rubik, system-ui, -apple-system, "Segoe UI", Arial, sans-serif'
+        },
         palette: {
             primary: {
                 main: `${event.backgroundColor}`
             }
 
         }
-    });
-
-    const cacheRtl = createCache({
-        key: 'muirtl',
-        stylisPlugins: [prefixer, rtlPlugin],
-    });
-    const jss = create({
-        plugins: [...jssPreset().plugins, rtl()],
-    });
+    }), [event.backgroundColor]);
 
     useEffect(() => {
         pageHeader("צור קשר")
@@ -73,7 +75,7 @@ export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ eve
         let form = document.getElementById('contact-form')
         if (form) (form as HTMLFormElement).reset();
 
-        modalView()
+        setIsSentModalOpen(true)
 
 
 
@@ -104,107 +106,102 @@ export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ eve
 
     }
 
-    const modalView = () => {
-        const element = document.getElementById("msg-modal");
-        const el1: HTMLElement = element!;
-        el1.classList.toggle("none-class");
-
-        const element2 = document.getElementById("dark-home");
-        const el2: HTMLElement = element2!;
-        el2.classList.toggle("none-class");
-    }
-
 
     return (
         <div className="main-contact min-height">
-            <div id="dark-home" onClick={modalView} className="contact-modal dark-home none-class"></div>
-            <div id="msg-modal" className="msg-modal none-class">
-                <span id="closee" onClick={modalView} className="material-icons pointer">close</span>
-                <h2 >
-                    היי
-                    {` ${newForm.fullName}`}
-                    <br />
-                    פנייתך התקבלה במערכת
-                </h2>
-            </div>
+            {isSentModalOpen && <div className="modal-backdrop" onClick={() => setIsSentModalOpen(false)}>
+                <div className="modal-card" role="dialog" aria-modal="true" onClick={(ev) => ev.stopPropagation()}>
+                    <button type="button" className="modal-close" aria-label="סגירה" onClick={() => setIsSentModalOpen(false)}>
+                        <span className="material-icons">close</span>
+                    </button>
+                    <span className="material-icons modal-card__icon">check_circle</span>
+                    <h2>
+                        היי
+                        {` ${newForm.fullName}`}
+                        <br />
+                        פנייתך התקבלה במערכת
+                    </h2>
+                </div>
+            </div>}
             <HeaderTitle titleText={'צור קשר'} />
-            <div className="contact-content">
-                <div className="contact-img">
-                    <img src={event.contactImage} alt="" />
-                </div>
-                <div className="contact-form">
-                    <form autoComplete="off" dir="rtl" id="contact-form" onSubmit={onSubmit} method="POST">
-                        <div dir="rtl" className="form-group">
-                        </div>
-
+            <div className="container section--tight">
+                <div className="contact-content">
+                    <div className="card contact-form">
                         <ThemeProvider theme={theme}>
-                            <div dir="rtl" className="contact-container">
-                                <CacheProvider value={cacheRtl}>
-                                    <TextField size="small" onChange={(ev) => handleChange(ev)} id="outlined-basic"
-                                        required
-                                        // InputProps={{ inputProps: { min: 10, max: 20 } }}
-                                        type="phoneNumber"
+                            <CacheProvider value={cacheRtl}>
+                                <form autoComplete="off" dir="rtl" id="contact-form" onSubmit={onSubmit} method="POST">
+                                    <div dir="rtl" className="contact-container">
+                                        <TextField onChange={(ev) => handleChange(ev)} id="outlined-basic"
+                                            required
+                                            // InputProps={{ inputProps: { min: 10, max: 20 } }}
+                                            type="phoneNumber"
 
-                                        label="שם מלא"
-                                        name="fullName"
-                                        variant="outlined"
-                                        InputLabelProps={{ style: { color: '#222222' } }}
-                                    />
-                                </CacheProvider>
-                                <CacheProvider value={cacheRtl}>
-                                    <TextField size="small" onChange={(ev) => handleChange(ev)} id="outlined-basic"
-                                        required
-                                        label="מספר טלפון"
-                                        name="phoneNumber"
-                                        InputProps={{ inputProps: { min: 0, max: 10 } }}
-                                        variant="outlined"
-                                        type="tel"
-                                        InputLabelProps={{ style: { color: '#222222' } }} />
-                                </CacheProvider>
-                                <CacheProvider value={cacheRtl}>
-                                    <TextField size="small" onChange={(ev) => handleChange(ev)} id="outlined-basic"
-                                        required
-                                        label="כתובת אימייל" 
-                                        name="email" 
-                                        variant="outlined"
-                                        type="email"
-                                        InputLabelProps={{ style: { color: '#222222' } }} />
-                                </CacheProvider>
-                                <CacheProvider value={cacheRtl}>
-                                    <TextField size="small" onChange={(ev) => handleChange(ev)} id="outlined-basic" label="  תוכן (לפחות 10 תווים)"
-                                        required
-                                        multiline rows={4} name="content" variant="outlined"
-                                        InputLabelProps={{ style: { color: '#222222' } }}
-                                        error={contentErorr}
-                                    />
-                                </CacheProvider>
-
-                            </div>
+                                            label="שם מלא"
+                                            name="fullName"
+                                            variant="outlined"
+                                            InputLabelProps={{ style: { color: '#222222' } }}
+                                        />
+                                        <TextField onChange={(ev) => handleChange(ev)} id="outlined-basic"
+                                            required
+                                            label="מספר טלפון"
+                                            name="phoneNumber"
+                                            InputProps={{ inputProps: { min: 0, max: 10 } }}
+                                            variant="outlined"
+                                            type="tel"
+                                            InputLabelProps={{ style: { color: '#222222' } }} />
+                                        <TextField onChange={(ev) => handleChange(ev)} id="outlined-basic"
+                                            required
+                                            label="כתובת אימייל"
+                                            name="email"
+                                            variant="outlined"
+                                            type="email"
+                                            InputLabelProps={{ style: { color: '#222222' } }} />
+                                        <TextField onChange={(ev) => handleChange(ev)} id="outlined-basic" label="  תוכן (לפחות 10 תווים)"
+                                            required
+                                            multiline rows={4} name="content" variant="outlined"
+                                            InputLabelProps={{ style: { color: '#222222' } }}
+                                            error={contentErorr}
+                                        />
+                                    </div>
+                                    <FormControl>
+                                        <FormLabel className="contact-heats-label" id="demo-radio-buttons-group-label">מקצה *</FormLabel>
+                                        <RadioGroup onChange={(ev) => handleChange(ev)}
+                                            name="roll"
+                                            aria-labelledby="demo-radio-buttons-group-label"
+                                            defaultValue="female"
+                                            aria-required
+                                        >
+                                            <div dir="rtl" className="contact-heats">
+                                                {event.heats.map(heat =>
+                                                    <FormControlLabel onChange={(ev) => handleChange(ev)} name="roll" key={heat.description} value={heat.description} control={<Radio required={true} />}
+                                                        label={heat.description} />
+                                                )}
+                                            </div>
+                                        </RadioGroup>
+                                    </FormControl>
+                                    <button className="btn btn-primary btn-lg" type="submit">שלח</button>
+                                </form>
+                            </CacheProvider>
                         </ThemeProvider>
-                        <FormControl>
-                            <FormLabel className="add-padding" id="demo-radio-buttons-group-label">מקצה *</FormLabel>
-                            <RadioGroup onChange={(ev) => handleChange(ev)}
-                                name="roll"
-                                aria-labelledby="demo-radio-buttons-group-label"
-                                defaultValue="female"
-                                aria-required
-                            >
-                                <div dir="rtl" className="contact-container">
-                                    {event.heats.map(heat =>
-                                        <FormControlLabel onChange={(ev) => handleChange(ev)} name="roll" key={heat.description} value={heat.description} control={<Radio required={true} />}
-                                            label={heat.description} />
-                                    )}
-                                </div>
-                            </RadioGroup>
-                        </FormControl>
-                        <Button className="button-border" type="submit" variant="contained">שלח</Button>
-                    </form>
+                    </div>
+                    <aside className="contact-aside">
+                        {event.contactImage && <img className="contact-img" src={event.contactImage} alt="" />}
+                        <ul className="contact-boxes-container">
+                            {event.contactPhone && <li className="contact-box">
+                                <span className="contact-box__icon"><FontAwesomeIcon icon={faPhone} /></span>
+                                <a href={`tel:${event.contactPhone}`} dir="ltr">{event.contactPhone}</a>
+                            </li>}
+                            {event.location && <li className="contact-box">
+                                <span className="contact-box__icon"><FontAwesomeIcon icon={faLocationDot} /></span>
+                                <span>{event.location}</span>
+                            </li>}
+                            {event.organizerDetails && <li className="contact-box">
+                                <span className="contact-box__icon"><FontAwesomeIcon icon={faCircleInfo} /></span>
+                                <span>{event.organizerDetails}</span>
+                            </li>}
+                        </ul>
+                    </aside>
                 </div>
-            </div>
-            <div className="contact-boxes-container">
-                <div className="contact-phone contact-box">{event.contactPhone}</div>
-                <div className="contact-location contact-box">{event.location}</div>
-                <div className="contact-hours contact-box">{event.organizerDetails}</div>
             </div>
         </div>
     )

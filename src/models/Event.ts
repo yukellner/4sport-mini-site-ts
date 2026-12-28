@@ -7,6 +7,7 @@ export interface IEvent {
     eventId: number;
     codeName: string;
     description: string;
+    shortName: string;
     date: string;
     dateTime: string;
     location: string;

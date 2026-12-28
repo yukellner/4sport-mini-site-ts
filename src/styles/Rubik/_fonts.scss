@@ -1,22 +1,8 @@
+// variable font - covers every weight from 300 to 900, Hebrew included
 @font-face {
-    font-family: General-Font;
-    src: url("static/Rubik-Regular.woff") format("woff");
-    font-weight: 800;
+    font-family: Rubik;
+    src: url("Rubik-VariableFont_wght.ttf") format("truetype");
+    font-weight: 300 900;
     font-style: normal;
-
+    font-display: swap;
 }
-@font-face {
-    font-family: Hero-Font;
-    src: url("static/Rubik-Light.ttf") format("woff");
-    font-weight: 900 !important;
-    font-style: normal;
-
-}
-@font-face {
-    font-family: Bold-Font;
-    src: url("static/Rubik-Bold.ttf") format("woff");
-    font-weight: 900 !important;
-    font-style: normal;
-
-}
-

@@ -1,36 +1,34 @@
-import styled from "@emotion/styled";
-import { Button } from "@mui/material"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCalendarDays, faLocationDot } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
 import { StatusBtn } from "../../../components/StatusBtn";
+import CountdownTimer from "../../../components/countdown/CountdownTimer";
 import { IEvent } from "../../../models/Event"
+import { formatEventDate, getEventDateMs } from "../../../utils/event-date";
 
 export const HomePageCmp: React.FC<{ event: IEvent }> = ({ event }) => {
-    styled(Button)`
-      background-color: var(--backgroundColorJson);
-      color: var(--fontColorJson);
-      border: unset;
-      box-sizing: border-box;
-      margin-top: 1rem;
-      &:hover {
-        box-sizing: border-box;
-        border: unset;
-        background-color: ${event.foregroundColor};
-        color:${event.backgroundColor};
-      }
-    `;
-
     return (
-        <div className="main-home-page vh-80">
-            <div className="background-home"></div>
-            <div className="dark-home"></div>
-            <div className="header-home">
-                <div>
-                    <h1>{event.description}</h1>
-                    {(event.status === 'registration') && <h2 className="hero">ההרשמה בעיצומה!</h2>}
-                </div>
-                <div>
-                    <StatusBtn event={event}/>
+        <section className="hero">
+            <div className="hero__bg"></div>
+            <div className="container hero__content">
+                {(event.status === 'registration') && <span className="hero__badge">ההרשמה בעיצומה!</span>}
+                <h1 className="hero__title">{event.description}</h1>
+                <ul className="hero__meta">
+                    <li>
+                        <FontAwesomeIcon icon={faCalendarDays} />
+                        {formatEventDate(event)}
+                    </li>
+                    {event.location && <li>
+                        <FontAwesomeIcon icon={faLocationDot} />
+                        {event.location}
+                    </li>}
+                </ul>
+                <CountdownTimer targetDate={getEventDateMs(event)} />
+                <div className="hero__actions">
+                    <StatusBtn event={event} className="btn-primary btn-lg" />
+                    <Link className="btn btn-glass btn-lg" to={`/${event.codeName}/details`}>פרטים מלאים</Link>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }

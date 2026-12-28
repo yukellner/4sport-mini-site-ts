@@ -1,48 +1,43 @@
-import { Button } from '@mui/material';
 import React from 'react';
-import DateTimeDisplay from './DateTimeDisplay';
+import DateTimeDisplay, { padTime } from './DateTimeDisplay';
 import { UseCountdown } from './UseCountdown';
 
 
-const ExpiredNotice = ({eventObj}) => {
+const ShowCounter = ({ days, hours, minutes, seconds }) => {
   return (
-    <div id='show-counter' className="expired-notice  no-reg-counter slide-in-right">
-      {/* <Button className='sign-btn-oposite' href={event.resultsUrl} variant="contained">לחץ לתוצאות</Button> */}
+    <div className="countdown">
+      <DateTimeDisplay value={days} type={'ימים'} isDanger={days <= 3} />
+      <DateTimeDisplay value={hours} type={'שעות'} isDanger={false} />
+      <DateTimeDisplay value={minutes} type={'דקות'} isDanger={false} />
+      <DateTimeDisplay value={seconds} type={'שניות'} isDanger={false} />
     </div>
   );
 };
 
- 
-
-const ShowCounter = ({ days, hours, minutes, seconds }) => {
+// one line version for tight spots, e.g. "12 ימים · 04:20:11"
+const ShowCompactCounter = ({ days, hours, minutes, seconds }) => {
   return (
-    <div id='show-counter' className="show-counter slide-in-right">
-        <DateTimeDisplay value={days} type={'ימים'} isDanger={days <= 3} />
-        {/* <p>:</p> */}
-        <DateTimeDisplay value={hours} type={'שעות'} isDanger={false} />
-        {/* <p>:</p> */}
-        <DateTimeDisplay value={minutes} type={'דקות'} isDanger={false} />
-        {/* <p>:</p> */}
-        <DateTimeDisplay value={seconds} type={'שניות'} isDanger={false} />
-      </div>
+    <div className="countdown-compact">
+      <strong>{days}</strong> ימים · <span dir="ltr">{padTime(hours)}:{padTime(minutes)}:{padTime(seconds)}</span>
+    </div>
   );
 };
 
-const CountdownTimer = ({ targetDate, eventObj }) => {
+const CountdownTimer = ({ targetDate, compact = false }) => {
   const [days, hours, minutes, seconds] = UseCountdown(targetDate);
 
-  if (days + hours + minutes + seconds <= 0) {
-    return <ExpiredNotice eventObj={eventObj}/>;
-  } else {
-    return (
-      <ShowCounter
-        days={days}
-        hours={hours}
-        minutes={minutes}
-        seconds={seconds}
-      />
-    );
-  }
+  // NaN when the event date couldn't be parsed - show nothing rather than "NaN"
+  if (isNaN(days) || days + hours + minutes + seconds <= 0) return null;
+
+  const Counter = compact ? ShowCompactCounter : ShowCounter;
+  return (
+    <Counter
+      days={days}
+      hours={hours}
+      minutes={minutes}
+      seconds={seconds}
+    />
+  );
 };
 
 export default CountdownTimer;

@@ -3,21 +3,18 @@
     grid-template-areas:
     "a c"
     "b c";
-    gap: 1rem;
+    gap: 1.5rem;
 
     img{
-        // max-height: 50rem;
         max-width: 100%;
         object-fit: cover;
-        border-radius: 1rem;
-        // aspect-ratio: 9/16;
-
+        border-radius: var(--radius-lg);
     }
-  
-}
 
-.info-container{
-    padding: 1rem;
+    @include mobile {
+        display: flex;
+        flex-direction: column;
+    }
 }
 
 .img-top{
@@ -25,7 +22,7 @@
 }
 .info-content{
     grid-area: c;
-    text-align: right;
+    line-height: 1.7;
 }
 .img-bottom{
     grid-area: b

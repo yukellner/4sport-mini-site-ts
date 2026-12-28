@@ -1,0 +1,46 @@
+.mobile-cta-bar {
+    display: none;
+}
+
+@include until-desktop {
+    :root {
+        --cta-bar-height: 4.75rem;
+    }
+
+    .mobile-cta-bar {
+        position: fixed;
+        bottom: 0;
+        inset-inline: 0;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: var(--cta-bar-height);
+        padding: 0.75rem clamp(1rem, 4vw, 2rem) max(0.75rem, env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: saturate(180%) blur(14px);
+        box-shadow: 0 -10px 30px -18px rgba(16, 24, 40, 0.35);
+
+        .btn {
+            flex-shrink: 0;
+        }
+
+        .status-note {
+            color: var(--text-muted);
+        }
+    }
+}
+
+.mobile-cta-bar__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.mobile-cta-bar__date {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}

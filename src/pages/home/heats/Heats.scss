@@ -1,91 +1,78 @@
+// flex rather than grid so a leftover card in the last row stays centered
 .heats-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    align-items: center;
-    width: 100%;
-    padding: 1rem 10%;
-    border-bottom: 1px solid rgb(221, 221, 221);
-    gap: 2rem;
-}
-
-.header-large {
-    margin: 1rem;
-    text-align: center;
-}
-
-.heat-box {
-    text-align: center;
-    border-radius: 50%;
-    aspect-ratio: 1/1;
-    width: 10rem;
-    box-shadow: 0 6px 16px rgb(0 0 0 / 12%);
-    border: 1px solid #ddd;
-    background-color: var(--backgroundColorJson);
-    color: var(--white);
-    font-size: 2rem;
-    margin: -19rem auto;
     display: flex;
-    flex-flow: column wrap;
-    justify-content: space-between;
-    margin-bottom: 10rem;
-
-    div:first-child {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-around;
-        flex-grow: 3;
-    }
-
-    .icon {
-        display: flex;
-        align-self: center;
-        font-size: 5rem;
-    }
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
 }
 
-.heat-des {
+.heat-card {
+    position: relative;
+    flex: 0 1 16.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 6px 16px rgb(0 0 0 / 12%);
-    border: 1px solid #ddd;
-    border-radius: 1rem;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.75rem 1.5rem 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
 
-    h3 {
-        margin-bottom: 0.2rem;
+    // event color accent along the top edge
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 4px;
+        background-color: var(--backgroundColorJson);
     }
 
-    h3:first-child:not(.btn-status) {
-        font-size: 2rem;
-
-        // font-weight: 900 !important;
-        .css-sghohy-MuiButtonBase-root-MuiButton-root {
-            background-color: var(--backgroundColorJson) !important;
-        }
+    &:hover {
+        transform: translateY(-4px);
+        border-color: rgba(var(--backgroundColorRgb), 0.35);
+        box-shadow: var(--shadow);
     }
 
-    h3:not(:first-child) {
-        color: rgb(153, 153, 153);
-
+    .btn,
+    .status-note {
+        margin-top: auto;
     }
 
-    div:first-child:not(.heat-details) {
-        text-align: center;
-        padding: 6rem 1rem 1rem 1rem;
-        gap: 0.5rem;
-        display: flex;
-        flex-direction: column;
-        direction: rtl;
-
-        h3 {
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
+    .btn {
+        width: 100%;
     }
 
+    .status-note {
+        color: var(--text-muted);
+    }
+
+    @include mobile {
+        flex-basis: 100%;
+    }
 }
 
-.main-heat-container {
-    margin-top: 6rem;
+.heat-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 14px;
+    background-color: rgba(var(--backgroundColorRgb), 0.12);
+    color: var(--backgroundColorJson);
+    font-size: 1.75rem;
+}
+
+.heat-card__title {
+    font-size: 1.625rem;
+    font-weight: 700;
+}
+
+.heat-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }

@@ -1,75 +1,89 @@
-import { Button } from "@mui/material";
 import React, { useEffect, useState } from "react"
-import { NavLink } from "react-router-dom"
+import { NavLink, useLocation } from "react-router-dom"
 import { IEvent } from "../../models/Event";
+import { StatusBtn } from "../StatusBtn";
 
+const navLinks = [
+    { path: 'home', label: 'בית' },
+    { path: 'enrollment', label: 'הרשמה' },
+    { path: 'details', label: 'פרטים מלאים' },
+    { path: 'maps', label: 'מפות ומסלולים' },
+    { path: 'gallery', label: 'גלריה' },
+    { path: 'contact', label: 'צור קשר' },
+]
 
 export const AppHeader: React.FC<{ event: IEvent, existPage: string }> = ({ event, existPage }) => {
-    const { codeName } = event
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const [isScrolled, setIsScrolled] = useState(false)
+    const { pathname } = useLocation()
+    const basePath = `/${event.codeName}`
+    const isHomeRoot = pathname === basePath || pathname === `${basePath}/`
 
     useEffect(() => {
-        updateVariables()
+        const onScroll = () => setIsScrolled(window.scrollY > 8)
+        onScroll()
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
     }, [])
 
-    const showModal = () => {
-        if (window.innerWidth < 640) {
-            const element = document.getElementById("navbar");
-            const el1: HTMLElement = element!;
-            el1.classList.toggle("move-left");
+    useEffect(() => {
+        setIsMenuOpen(false)
+    }, [pathname])
 
-            const element2 = document.getElementById("hamburger");
-            const el2: HTMLElement = element2!;
-            el2.classList.toggle("none-class");
+    useEffect(() => {
+        if (!isMenuOpen) return
 
-            const element3 = document.getElementById("close");
-            const el3: HTMLElement = element3!;
-            el3.classList.toggle("block-class");
+        const onKeyDown = (ev: KeyboardEvent) => {
+            if (ev.key === 'Escape') setIsMenuOpen(false)
         }
-    }
+        document.body.classList.add('menu-open')
+        window.addEventListener('keydown', onKeyDown)
+        return () => {
+            document.body.classList.remove('menu-open')
+            window.removeEventListener('keydown', onKeyDown)
+        }
+    }, [isMenuOpen])
 
-    const updateVariables = () => {
-        document.documentElement.style.setProperty('--backgroundColorJson', event.backgroundColor);
-        document.documentElement.style.setProperty('--fontColorJson', event.foregroundColor);
-        document.documentElement.style.setProperty(`--coverImage`, `url(${event.coverImage})`);
-        document.documentElement.style.setProperty(`--backgroundColorJson`, event.backgroundColor);
-    }
+    const headerClassName = ['site-header', isScrolled && 'is-scrolled', isMenuOpen && 'is-menu-open'].filter(Boolean).join(' ')
 
-    const basePath = `/${codeName}`
     return (
-        <>
-            <header id="main-header" className="main-header">
-                <div className="logo">
-                    <li>
-                        <NavLink to={`${basePath}/`}>
-                            <img className="slide-in-top" src={event.logo} alt={'event logo'} />
-                        </NavLink>
-                    </li>
-                </div>
-                {<div className="exist-page">
-                    {existPage}
-                </div>}
-                <div className="navbar" >
-                    <ul id="navbar">
-                        <li><NavLink className={({ isActive }) => (isActive ? "active-class" : "not-active-class")} onClick={showModal} to={`${basePath}/contact`}>צור קשר</NavLink></li>
-                        <li><NavLink className={({ isActive }) => (isActive ? "active-class" : "not-active-class")} onClick={showModal} to={`${basePath}/gallery`}>גלריה</NavLink></li>
-                        {/* {event.customPage && <li><NavLink className={({ isActive }) => (isActive ? "active-class" : "not-active-class")} onClick={showModal} to={`${basePath}/${event.customPage.name}`}>{event.customPage.name}</NavLink></li>}{event.showMaps &&<li><NavLink className={({ isActive }) => (isActive ? "active-class" : "not-active-class")} onClick={showModal} to={`${basePath}/maps`}>מפות ומסלולים</NavLink></li>} */}
-                        <li><NavLink className={({ isActive }) => (isActive ? "active-class" : "not-active-class")} onClick={showModal} to={`${basePath}/maps`}>מפות ומסלולים</NavLink></li>
-                        <li><NavLink className={({ isActive }) => (isActive ? "active-class" : "not-active-class")} onClick={showModal} to={`${basePath}/details`}>פרטים מלאים</NavLink></li>
-                        <li><NavLink className={({ isActive }) => (isActive ? "active-class" : "not-active-class")} onClick={showModal} to={`${basePath}/enrollment`}>הרשמה</NavLink></li>
-                        <li><NavLink className={({ isActive }) => (isActive ? "active-class" : "not-active-class")} onClick={showModal} to={`${basePath}/home`}>בית</NavLink></li>
-                        <span id="close1" onClick={showModal} className="material-icons pointer close1">
-                            close
-                        </span>
+        <header id="main-header" className={headerClassName}>
+            <div className="container site-header__inner">
+                <NavLink className="site-brand" to={`${basePath}/`}>
+                    <img className="site-brand__logo" src={event.logo} alt={'event logo'} />
+                    {event.shortName && <span className="site-brand__name">{event.shortName}</span>}
+                </NavLink>
+                <span className="site-header__page">{existPage}</span>
+
+                <nav id="navbar" className="site-nav">
+                    <ul>
+                        {navLinks.filter(link => link.path !== 'maps' || event.showMaps).map(link =>
+                            <li key={link.path}>
+                                <NavLink
+                                    className={({ isActive }) => (isActive || (link.path === 'home' && isHomeRoot) ? "active-class" : "not-active-class")}
+                                    onClick={() => setIsMenuOpen(false)}
+                                    to={`${basePath}/${link.path}`}>
+                                    {link.label}
+                                </NavLink>
+                            </li>
+                        )}
                     </ul>
+                </nav>
+
+                <div className="site-header__cta">
+                    <StatusBtn event={event} />
                 </div>
 
-                <span id="hamburger" onClick={showModal} className="material-icons pointer hamburger">
-                    menu
-                </span>
-                <span id="close" style={{ color: event.backgroundColor }} className="material-icons close">
-                    close
-                </span>
-            </header>
-        </>
+                <button
+                    type="button"
+                    className="menu-toggle"
+                    aria-label="תפריט"
+                    aria-controls="navbar"
+                    aria-expanded={isMenuOpen}
+                    onClick={() => setIsMenuOpen(isOpen => !isOpen)}>
+                    <span className="material-icons">{isMenuOpen ? 'close' : 'menu'}</span>
+                </button>
+            </div>
+        </header>
     )
 }

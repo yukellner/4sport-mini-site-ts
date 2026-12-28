@@ -5,16 +5,16 @@ export const EgudCmp: React.FC<{ event: IEvent }> = ({ event }) => {
 
 
     return (
-        <div className="egud-box">
-            <div className="left-side">
-                <img src="https://www.4sport-live.com/media/minisite/7/SeSCIdbWPhoeYECc_rsz_1tav_igud_haatletika.png" alt="" />
+        <section className="section section--tight">
+            <div className="container">
+                <div className="egud-box">
+                    <img src="https://www.4sport-live.com/media/minisite/7/SeSCIdbWPhoeYECc_rsz_1tav_igud_haatletika.png" alt="תו תקן איגוד האתלטיקה" />
+                    <p>
+                    המרוץ מוכר כבעל תקן באיגוד האתלטיקה ולכן זוכה לסיוע מקצועי צמוד והכרה רשמית בתוצאותיו.
+                    מדידת מסלול המרוץ נעשית ע"י מודד מוסמך מטעם ה - AIMS.
+                    </p>
+                </div>
             </div>
-            <div className="right-side">
-                <h2>
-                המרוץ מוכר כבעל תקן באיגוד האתלטיקה ולכן זוכה לסיוע מקצועי צמוד והכרה רשמית בתוצאותיו.
-                מדידת מסלול המרוץ נעשית ע"י מודד מוסמך מטעם ה - AIMS.
-                </h2>
-            </div>
-        </div>
+        </section>
     )
 }

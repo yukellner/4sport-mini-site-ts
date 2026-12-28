@@ -3,8 +3,13 @@ import { IEvent } from "../../models/Event"
 import { IGallery } from "../../models/Gallery";
 import WSPGallery from "./components/WSPGallery";
 import { HeaderTitle } from "../../components/HeaderTitle";
-import {Button} from "@mui/material";
-import styled from "@emotion/styled";
+
+const ImagesComingSoon = () => (
+  <div className="empty-state">
+    <span className="material-icons">photo_library</span>
+    <h2>תמונות יעלו בקרוב</h2>
+  </div>
+)
 
 export const Gallery: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event, pageHeader }) => {
   const [galleryImages, setGalleryItems] = useState<IGallery>()
@@ -31,44 +36,25 @@ export const Gallery: React.FC<{ event: IEvent, pageHeader: Function }> = ({ eve
   if (!galleryImages) return (
       <div className="min-height">
         <HeaderTitle titleText={'גלריה'} />
-        {galleryJsonReceived ? <div style={{ top: '30vh' }} className="lds-ripple"><div></div><div></div></div> : <h1 style={{ marginTop: '6rem' }}>תמונות יעלו בקרוב</h1>}
+        {galleryJsonReceived ? <div style={{ top: '30vh' }} className="lds-ripple"><div></div><div></div></div> : <ImagesComingSoon />}
       </div>
   )
-
-  const StyledButton = styled(Button)`
-    background-color: var(--backgroundColorJson);
-    color: var(--white);
-    &:hover {
-      background-color: ${event.foregroundColor};
-      color:${event.backgroundColor};
-      outline:1px ${event.backgroundColor} solid;
-    }
-  `;
 
   return (
       <div className="main-gallery min-height">
         <HeaderTitle titleText={'גלריה'} />
-        {event.gallery &&
-            <StyledButton
-                onClick={() => window.open(event.gallery, '_blank')}
-            >תמונות אישיות</StyledButton>
-        }
+        <div className="container section--tight">
+          {(event.gallery || event.generalGallery) && <div className="gallery-links">
+            {event.gallery &&
+                <a className="btn btn-primary" href={event.gallery} target="_blank" rel="noreferrer">תמונות אישיות</a>
+            }
+            {event.generalGallery &&
+                <a className="btn btn-outline" href={event.generalGallery} target="_blank" rel="noreferrer">תמונות כלליות</a>
+            }
+          </div>}
 
-        {event.generalGallery &&
-            <>
-              <br/>
-              <br/>
-              <StyledButton
-                  onClick={() => window.open(event.generalGallery, '_blank')}
-              >
-                תמונות כלליות
-              </StyledButton>
-            </>
-        }
-
-
-        {galleryImages.gallery.length > 1 ? <WSPGallery galleryImages={galleryImages} /> : <h1 style={{ marginTop: '6rem' }}>תמונות יעלו בקרוב</h1>}
+          {galleryImages.gallery?.length > 0 ?<WSPGallery galleryImages={galleryImages} /> : <ImagesComingSoon />}
+        </div>
       </div >
   )
 }
-

@@ -27,102 +27,97 @@ export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
     }
 
     return (
-        <div className="enrollment-table">
-            {totalPrice != 0 && <div className="container">
-                <h1>טבלת מחירים</h1>
-                <table className="top-table">
-                    <thead>
-                    <tr>
-                        {hasPricesThird && <th>
-                            <div>
-                                הרשמה מאוחרת עד תאריך
-                            </div>
-                            <div>
-                                {event.priceDates[2]}
-                            </div>
-                        </th>}
-                        {hasPricesSeconed && <th>
-                            <div>
-                                הרשמה רגילה עד תאריך
-                            </div>
-                            <div>
-                                {event.priceDates[1]}
-                            </div>
-                        </th>}
-                        {hasPricesFirst && <th>
-                            <div>
-                                הרשמה מוקדמת עד תאריך
-                            </div>
-                            <div>
-                                {event.priceDates[0]}
-                            </div>
-                        </th>}
-                        <th>מקצה</th>
-                    </tr>
-                    </thead>
-                    {event.heats.map((heat, index) =>
-                        <tbody key={index}>
-                        {heat.prices && <tr >
-                            {hasPricesThird && <td>{heat.prices[2]}₪</td>}
-                            {hasPricesSeconed && <td>{heat.prices[1]}₪</td>}
-                            {hasPricesFirst && <td>{heat.prices[0]}₪</td>}
-                            <td>{heat.description}</td>
-                        </tr>}
-                        </tbody>
-                    )}
-                </table>
+        <div className="container container--narrow section--tight enrollment-table">
+            {totalPrice != 0 && <div className="card">
+                <h2 className="card-title">טבלת מחירים</h2>
+                <div className="table-wrap">
+                    <table className="data-table top-table">
+                        <thead>
+                        <tr>
+                            <th>מקצה</th>
+                            {hasPricesFirst && <th>
+                                <div>
+                                    הרשמה מוקדמת עד תאריך
+                                </div>
+                                <div className="th-date">
+                                    {event.priceDates[0]}
+                                </div>
+                            </th>}
+                            {hasPricesSeconed && <th>
+                                <div>
+                                    הרשמה רגילה עד תאריך
+                                </div>
+                                <div className="th-date">
+                                    {event.priceDates[1]}
+                                </div>
+                            </th>}
+                            {hasPricesThird && <th>
+                                <div>
+                                    הרשמה מאוחרת עד תאריך
+                                </div>
+                                <div className="th-date">
+                                    {event.priceDates[2]}
+                                </div>
+                            </th>}
+                        </tr>
+                        </thead>
+                        {event.heats.map((heat, index) =>
+                            <tbody key={index}>
+                            {heat.prices && <tr >
+                                <td>{heat.description}</td>
+                                {hasPricesFirst && <td>{heat.prices[0]}₪</td>}
+                                {hasPricesSeconed && <td>{heat.prices[1]}₪</td>}
+                                {hasPricesThird && <td>{heat.prices[2]}₪</td>}
+                            </tr>}
+                            </tbody>
+                        )}
+                    </table>
+                </div>
             </div>}
 
-            <div className="container">
-                <h1>זמני זינוק</h1>
-                <table className="bottom-table">
-                    <thead>
-                    <tr>
-                        <th>מגיל</th>
-                        <th>זמן זינוק</th>
-                        <th>סוג</th>
-                        <th>מקצה</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    {event.heats.map((heat, index) =>
-                        <tr key={index}>
-                            <td>{heat.minAge}</td>
-                            <td>{heat.startHeat}</td>
-                            <td>{heat.amami ? `עממי` : `תחרותי`}</td>
-                            <td>{heat.description}</td>
-                        </tr>)}
-                    </tbody>
-                </table>
-            </div>
-            <div>
-                {event.showParticipants != 0 && <div>
-                    <a href={event.participantsListUrl}>
-                        <button className="main-btn reverse-color">לחץ לרשימת המשתתפים</button>
-                    </a>
-                </div>}
-                <br />
-                <div>
-                    {(event.status === 'registration') ?
-                        <a href={event.registrationUrl}>
-                            <button className="main-btn reverse-color">לחץ להרשמה</button>
-                        </a>
-                        :
-                        <h2>ההרשמה הסתיימה</h2>}
+            <div className="card">
+                <h2 className="card-title">זמני זינוק</h2>
+                <div className="table-wrap">
+                    <table className="data-table bottom-table">
+                        <thead>
+                        <tr>
+                            <th>מקצה</th>
+                            <th>סוג</th>
+                            <th>זמן זינוק</th>
+                            <th>מגיל</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {event.heats.map((heat, index) =>
+                            <tr key={index}>
+                                <td>{heat.description}</td>
+                                <td>{heat.amami ? `עממי` : `תחרותי`}</td>
+                                <td>{heat.startHeat}</td>
+                                <td>{heat.minAge}</td>
+                            </tr>)}
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
-            <div>
-                {!event.isRegistrationInEventDay &&
-                    <h3>לא תתאפשר הרשמה במקום ביום האירוע <span >
-                        *
-                    </span>
-                    </h3>
-                }
+            <div className="enrollment-actions">
+                {(event.status === 'registration') ?
+                    <a className="btn btn-primary btn-lg" href={event.registrationUrl}>לחץ להרשמה</a>
+                    :
+                    <h2 className="status-note">ההרשמה הסתיימה</h2>}
+                {event.showParticipants != 0 &&
+                    <a className="btn btn-outline btn-lg" href={event.participantsListUrl}>לחץ לרשימת המשתתפים</a>}
             </div>
-            <div className="enrollmentInclude">
+
+            {!event.isRegistrationInEventDay &&
+                <p className="callout">
+                    <span className="material-icons">info</span>
+                    לא תתאפשר הרשמה במקום ביום האירוע
+                </p>
+            }
+            {event.enrollmentInclude && <div className="card enrollmentInclude">
                 {event.enrollmentInclude}
-            </div>
+            </div>}
         </div>
     )
 }

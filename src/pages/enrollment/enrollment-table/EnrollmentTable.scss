@@ -1,46 +1,30 @@
 .enrollment-table {
-    text-align: center;
-    text-align: center;
     display: flex;
     flex-direction: column;
-    gap: 4rem;
+    gap: 1.5rem;
 
-    span{
-        color: red;
+    .th-date {
+        margin-top: 0.125rem;
+        font-size: 0.8125rem;
+        font-weight: 400;
+        white-space: nowrap;
+    }
+}
+
+.enrollment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+
+    .status-note {
+        font-size: 1.25rem;
     }
 
-    
-
-    h1:first-child{
-        // margin-top: 10rem;
-    }
-    .container{
-        h1{
-            margin-bottom: 1rem;
-        }
-        // margin-top: 8rem;
-    }
-
-    
-    
-    table {
-        margin: 0 auto;
-        border-collapse: collapse;
-        td,tr,th{
-            padding: 0.4rem;
-            border: 1px solid var(--backgroundColorJson);
-        }
-        th{
-            background-color: var(--backgroundColorJson);
-            color: var(--fontColorJson);
-        }
-        
-       
-    }
-
-    p {
-        padding: 5rem;
-        direction: rtl;
-        text-align: right;
+    @include mobile {
+        flex-direction: column;
+        align-items: stretch;
     }
 }

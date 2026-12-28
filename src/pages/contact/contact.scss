@@ -1,123 +1,155 @@
-.contact-container{
+.contact-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+
+    @include until-desktop {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .btn {
+        align-self: flex-start;
+        min-width: 10rem;
+
+        @include mobile {
+            align-self: stretch;
+        }
+    }
+}
+
+// name and phone side by side, email and message full width
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    > :nth-child(n + 3) {
+        grid-column: 1 / -1;
+    }
+
+    @include mobile {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.contact-heats-label {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.contact-heats {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.5rem;
+}
+
+.contact-aside {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
-
-.contact-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    padding: 1rem 10%;
-    
-    .contact-form {
-        text-align: center;
-        justify-content: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 1rem;
-
-        .css-1nrlq1o-MuiFormControl-root{
-            span{
-                padding: 0;
-            }
-        }
-
-        button{
-            cursor: pointer;
-            background-color: black;
-            border-radius: 5px;
-            margin-top: 1rem;
-        }
-
-        input{
-            text-align: right;
-        }
-
-        form {
-
-            display: flex;
-            flex-direction: column;
-            width: 90%;
-        }
-
-        .form-group {
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-    }
-}
-
 .contact-img {
-    // max-height: 85rem; 
-    text-align: center;
-    // height: 36rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-
-    img {
-        height: 34rem;
-    /* max-width: 28rem; */
-    border-radius: 1rem;
-    object-fit: cover;
-    /* aspect-ratio: 1/1; */
+    display: block;
     width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+
+    @include mobile {
+        display: none;
     }
 }
 
 .contact-boxes-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    align-items: center;
-    width: 100%;
-    padding: 1rem 20%;
-    border-bottom: 1px solid rgb(221, 221, 221);
-    gap: 1rem;
-    // background-color: #E5E5E5;
-
-    .contact-box{
-        padding: 1rem;
-        border-radius: 1rem;
-        background-color: var(--backgroundColorJson);
-        color: var(--white);
-        height: 5rem;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-    }
+    gap: 0.75rem;
 }
 
-.msg-modal{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    background-color: var(--backgroundColorJson);
-    color: var(--white);
-    border-radius: 1rem;
-    transform: translate(-50%,-50%);
-    padding: 1rem;
-    z-index: 102;
+.contact-box {
     display: flex;
-    flex-direction: column;
-
-    span{
-        align-self: flex-end;
-    }
-
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    font-weight: 500;
 }
 
-.main-contact{
-    .dark-home{
-        position: fixed;
-        top: 0;
-        right: 0;
-        height: 100%;
-        width: 100%;
-        z-index: 100;
+.contact-box__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 12px;
+    background-color: rgba(var(--backgroundColorRgb), 0.12);
+    color: var(--backgroundColorJson);
+}
+
+// "message received" dialog
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(8, 12, 22, 0.6);
+    backdrop-filter: blur(4px);
+    animation: fade-in 0.2s ease-out backwards;
+}
+
+.modal-card {
+    position: relative;
+    width: min(26rem, 100%);
+    padding: 2.75rem 1.5rem 2rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    animation: pop-in 0.3s var(--ease-out) backwards;
+
+    h2 {
+        font-size: 1.375rem;
+        line-height: 1.5;
+    }
+}
+
+.modal-card__icon {
+    margin-bottom: 0.75rem;
+    color: var(--backgroundColorJson);
+    font-size: 3.5rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.75rem;
+    inset-inline-end: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--surface-muted);
+    color: var(--fontColorDark);
+    cursor: pointer;
+
+    .material-icons {
+        font-size: 1.25rem;
     }
 }
