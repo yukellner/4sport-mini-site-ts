@@ -164,13 +164,25 @@
     }
 }
 
-@include mobile {
+// bigger logo on desktop
+@include desktop {
     :root {
-        --header-height: 64px;
+        --header-height: 96px;
     }
 
     .site-brand__logo {
-        height: 42px;
+        height: 76px;
+        max-width: 220px;
+    }
+}
+
+@include mobile {
+    :root {
+        --header-height: 72px;
+    }
+
+    .site-brand__logo {
+        height: 58px;
     }
 
     .site-brand__name {
@@ -182,17 +194,5 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
-
-        // bigger logo on desktop
-@include desktop {
-    :root {
-        --header-height: 96px;
-    }
-
-    .site-brand__logo {
-        height: 76px;
-        max-width: 220px;
-    }
-}
     }
 }
