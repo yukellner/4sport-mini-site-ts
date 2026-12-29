@@ -9,7 +9,7 @@ import {
 } from "@mui/material"
 import { useEffect, useMemo, useState } from "react"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faCircleInfo, faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons"
+import { faCircleCheck, faCircleInfo, faLocationDot, faPhone, faXmark } from "@fortawesome/free-solid-svg-icons"
 import { HeaderTitle } from "../../components/HeaderTitle"
 import { IEvent } from "../../models/Event"
 import { createTheme, ThemeProvider } from '@mui/material/styles';
@@ -112,9 +112,9 @@ export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ eve
             {isSentModalOpen && <div className="modal-backdrop" onClick={() => setIsSentModalOpen(false)}>
                 <div className="modal-card" role="dialog" aria-modal="true" onClick={(ev) => ev.stopPropagation()}>
                     <button type="button" className="modal-close" aria-label="סגירה" onClick={() => setIsSentModalOpen(false)}>
-                        <span className="material-icons">close</span>
+                        <FontAwesomeIcon icon={faXmark} />
                     </button>
-                    <span className="material-icons modal-card__icon">check_circle</span>
+                    <FontAwesomeIcon className="modal-card__icon" icon={faCircleCheck} />
                     <h2>
                         היי
                         {` ${newForm.fullName}`}
@@ -187,7 +187,8 @@ export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ eve
                     <aside className="contact-aside">
                         {event.contactImage && <img className="contact-img" src={event.contactImage} alt="" />}
                         <ul className="contact-boxes-container">
-                            {event.contactPhone && <li className="contact-box">
+                            {/* the api sends the text "None" when there is no phone */}
+                            {event.contactPhone && event.contactPhone !== 'None' && <li className="contact-box">
                                 <span className="contact-box__icon"><FontAwesomeIcon icon={faPhone} /></span>
                                 <a href={`tel:${event.contactPhone}`} dir="ltr">{event.contactPhone}</a>
                             </li>}

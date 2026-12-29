@@ -110,6 +110,13 @@
     }
 }
 
+// the bar pinned to the bottom of the screen already shows the countdown
+@include until-desktop {
+    .hero .countdown {
+        display: none;
+    }
+}
+
 @include mobile {
     .hero {
         min-height: clamp(30rem, 80vh, 40rem);
@@ -120,7 +127,6 @@
         padding-block: 4rem 2rem;
     }
 
-    .hero .countdown,
     .hero__actions {
         align-self: stretch;
     }

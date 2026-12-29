@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faImages } from "@fortawesome/free-solid-svg-icons";
 import React, { useEffect, useState } from "react"
 import { IEvent } from "../../models/Event"
 import { IGallery } from "../../models/Gallery";
@@ -6,7 +8,7 @@ import { HeaderTitle } from "../../components/HeaderTitle";
 
 const ImagesComingSoon = () => (
   <div className="empty-state">
-    <span className="material-icons">photo_library</span>
+    <FontAwesomeIcon icon={faImages} />
     <h2>תמונות יעלו בקרוב</h2>
   </div>
 )

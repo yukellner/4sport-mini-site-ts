@@ -14,11 +14,13 @@ const ShowCounter = ({ days, hours, minutes, seconds }) => {
   );
 };
 
-// one line version for tight spots, e.g. "12 ימים · 04:20:11"
+// one line version for tight spots, e.g. days on the left and 04:20:11 on the right
 const ShowCompactCounter = ({ days, hours, minutes, seconds }) => {
   return (
     <div className="countdown-compact">
-      <strong>{days}</strong> ימים · <span dir="ltr">{padTime(hours)}:{padTime(minutes)}:{padTime(seconds)}</span>
+      <span dir="ltr">
+        <span dir="rtl"><strong>{days}</strong> ימים</span> · {padTime(hours)}:{padTime(minutes)}:{padTime(seconds)}
+      </span>
     </div>
   );
 };

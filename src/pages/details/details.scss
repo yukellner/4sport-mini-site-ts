@@ -7,6 +7,21 @@
     @include until-desktop {
         grid-template-columns: minmax(0, 1fr);
     }
+
+    // the tabs get a row of their own, so the panel and the image start and end on the same lines
+    @include desktop {
+        align-items: stretch;
+        row-gap: 1.25rem;
+
+        .DetailsContent {
+            display: contents;
+        }
+
+        .details-icons {
+            grid-column: 1 / -1;
+            grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+        }
+    }
 }
 
 .main-details-container {
@@ -19,6 +34,19 @@
         height: auto;
         border-radius: var(--radius-lg);
         box-shadow: var(--shadow);
+    }
+
+    // fills the height of the panel without affecting it, up to a limit on very long panels
+    @include desktop {
+        min-height: 20rem;
+        max-height: 40rem;
+
+        img {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            object-fit: cover;
+        }
     }
 
     @include until-desktop {
