@@ -16,8 +16,8 @@ export const Maps: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event,
                         </div>
                         {heat.routeDescription && <p className="route-description">{heat.routeDescription}</p>}
 
-                        {heat.mapUrl &&
-                        heat.mapIframe === 1 ?
+                        {!heat.mapUrl ?
+                            <p className="map-pending">המפה תפורסם בקרוב</p> : heat.mapIframe === 1 ?
                             <iframe
                                 className="alltrails"
                                 src={heat.mapUrl}
@@ -26,7 +26,7 @@ export const Maps: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event,
                                 frameBorder="0"
                                 scrolling="no"
                                 title="AllTrails: Trail Guides and Maps for Hiking, Camping, and Running">
-                            </iframe> : <div><img width={"100%"} src={heat.mapUrl} alt={"not iframe"} loading="lazy" />
+                            </iframe> : <div><img width={"100%"} src={heat.mapUrl} alt={`מפת המסלול: ${heat.description}`} loading="lazy" />
                             </div>
                         }
                     </div>
