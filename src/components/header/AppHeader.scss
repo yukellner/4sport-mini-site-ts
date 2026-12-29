@@ -2,10 +2,25 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    // solid, because event logos come with a white background that shows on a translucent bar
-    background-color: var(--surface);
     border-bottom: 1px solid transparent;
     transition: border-color 0.25s, box-shadow 0.25s;
+
+    // the frosted background lives on a pseudo element - backdrop-filter on the header itself
+    // would turn it into the containing block of the fixed mobile menu
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        // solid at the top of the page, to match the white card of the logo
+        background-color: var(--surface);
+        transition: background-color 0.25s;
+    }
+
+    &.is-scrolled:not(.is-menu-open)::before {
+        background-color: rgba(255, 255, 255, 0.82);
+        backdrop-filter: saturate(180%) blur(14px);
+    }
 
     &.is-scrolled,
     &.is-menu-open {
@@ -47,12 +62,19 @@
     border-radius: 0 0 var(--radius) var(--radius);
     background-color: var(--surface);
     box-shadow: var(--shadow);
+    // keeps the shadow below the bar, on the bar it would look like a different shade of white
+    clip-path: polygon(1px 0, calc(100% - 1px) 0, calc(100% - 1px) var(--header-height), calc(100% + 4rem) var(--header-height),
+        calc(100% + 4rem) calc(100% + 5rem), -4rem calc(100% + 5rem), -4rem var(--header-height), 1px var(--header-height));
     transition: height 0.25s var(--ease-out), box-shadow 0.25s;
 
     .site-header.is-scrolled &,
     .site-header.is-menu-open & {
         --logo-height: var(--header-height);
         box-shadow: none;
+        // event logos come with a white background that would show on the translucent bar.
+        // The filter is defined in AppHeader.tsx (mix-blend-mode would disable the blur of the bar)
+        background-color: transparent;
+        filter: url(#logo-remove-white);
     }
 }
 

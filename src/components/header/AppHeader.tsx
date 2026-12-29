@@ -51,6 +51,12 @@ export const AppHeader: React.FC<{ event: IEvent, existPage: string }> = ({ even
 
     return (
         <header id="main-header" className={headerClassName}>
+            <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+                <filter id="logo-remove-white" colorInterpolationFilters="sRGB">
+                    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 -4 -4 12 0" result="notWhite" />
+                    <feComposite in="SourceGraphic" in2="notWhite" operator="in" />
+                </filter>
+            </svg>
             <div className="container site-header__inner">
                 <NavLink className="site-brand" to={`${basePath}/`}>
                     <img className="site-brand__logo" src={event.logo} alt={'event logo'} />
