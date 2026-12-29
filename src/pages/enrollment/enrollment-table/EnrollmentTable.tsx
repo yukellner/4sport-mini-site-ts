@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 import { IEvent } from "../../../models/Event"
 import React from "react"
 import { getPricePeriods } from "../../../utils/price-periods"
@@ -10,16 +12,18 @@ export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
             {pricePeriods.length > 0 && <div className="card">
                 <h2 className="card-title">טבלת מחירים</h2>
                 <div className="table-wrap">
-                    <table className="data-table top-table">
+                    <table className={`data-table top-table ${pricePeriods.length > 2 ? 'is-dense' : ''}`}>
                         <thead>
                         <tr>
                             <th>מקצה</th>
                             {pricePeriods.map(period => <th key={period.priceIndex}>
-                                <div>
-                                    {period.label} עד תאריך
+                                <div className="th-label">
+                                    {period.label}<span className="desktop-text"> עד תאריך</span>
                                 </div>
                                 <div className="th-date">
-                                    {period.until}
+                                    <span className="mobile-text">עד </span>
+                                    {period.until.split(' ')[0]}{' '}
+                                    <span className="th-time">{period.until.split(' ')[1]}</span>
                                 </div>
                             </th>)}
                         </tr>
@@ -72,7 +76,7 @@ export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
 
             {!event.isRegistrationInEventDay &&
                 <p className="callout">
-                    <span className="material-icons">info</span>
+                    <FontAwesomeIcon icon={faCircleInfo} />
                     לא תתאפשר הרשמה במקום ביום האירוע
                 </p>
             }

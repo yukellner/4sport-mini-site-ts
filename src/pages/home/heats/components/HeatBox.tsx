@@ -1,12 +1,14 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPersonBiking, faPersonRunning, faPersonSwimming, IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import { StatusBtn } from "../../../../components/StatusBtn"
 import { IHeat } from "../../../../models/Heat"
 import { IEvent } from "../../../../models/Event"
 
-const raceIcons: { [eventType: string]: string } = {
-    run: 'directions_run',
-    swim: 'pool',
-    bike: 'directions_bike',
-    tri: 'directions_run',
+const raceIcons: { [eventType: string]: IconDefinition } = {
+    run: faPersonRunning,
+    swim: faPersonSwimming,
+    bike: faPersonBiking,
+    tri: faPersonRunning,
 }
 
 export const HeatBox: React.FC<{ heat: IHeat, event: IEvent }> = ({ heat, event }) => {
@@ -18,7 +20,7 @@ export const HeatBox: React.FC<{ heat: IHeat, event: IEvent }> = ({ heat, event 
 
     return (
         <article className="heat-card">
-            {raceIcon && <span className="material-icons heat-card__icon" aria-hidden="true">{raceIcon}</span>}
+            {raceIcon && <span className="heat-card__icon"><FontAwesomeIcon icon={raceIcon} /></span>}
             <h3 className="heat-card__title">{heat.description}</h3>
             <div className="heat-card__tags">
                 <span className="tag">{heat.amami ? 'עממי' : 'תחרותי'}</span>

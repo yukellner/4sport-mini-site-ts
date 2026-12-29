@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChevronLeft, faChevronRight, faXmark } from "@fortawesome/free-solid-svg-icons";
 import React, { useEffect, useState } from 'react'
 import { IGallery } from '../../../models/Gallery'
 
@@ -51,14 +53,14 @@ const WSPGallery: React.FC<{ galleryImages: IGallery }> = ({ galleryImages }) =>
       <div>
         {openModal &&
             <div className='sliderWrap'>
-              <button type="button" className="material-icons btnClose" aria-label="סגירה" onClick={handleCloseModal}>
-                close
+              <button type="button" className="btnClose" aria-label="סגירה" onClick={handleCloseModal}>
+                <FontAwesomeIcon icon={faXmark} />
               </button>
-              <button type="button" className="material-icons btnNext" aria-label="התמונה הקודמת" onClick={prevSlide}>
-                navigate_next
+              <button type="button" className="btnNext" aria-label="התמונה הקודמת" onClick={prevSlide}>
+                <FontAwesomeIcon icon={faChevronRight} />
               </button>
-              <button type="button" className="material-icons btnPrev" aria-label="התמונה הבאה" onClick={nextSlide}>
-                navigate_before
+              <button type="button" className="btnPrev" aria-label="התמונה הבאה" onClick={nextSlide}>
+                <FontAwesomeIcon icon={faChevronLeft} />
               </button>
 
               <div className='fullScreenImage'>

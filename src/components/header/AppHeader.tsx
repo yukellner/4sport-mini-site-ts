@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import React, { useEffect, useState } from "react"
 import { NavLink, useLocation } from "react-router-dom"
 import { IEvent } from "../../models/Event";
@@ -82,7 +84,7 @@ export const AppHeader: React.FC<{ event: IEvent, existPage: string }> = ({ even
                     aria-controls="navbar"
                     aria-expanded={isMenuOpen}
                     onClick={() => setIsMenuOpen(isOpen => !isOpen)}>
-                    <span className="material-icons">{isMenuOpen ? 'close' : 'menu'}</span>
+                    <FontAwesomeIcon icon={isMenuOpen ? faXmark : faBars} />
                 </button>
             </div>
         </header>
