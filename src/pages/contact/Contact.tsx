@@ -187,7 +187,8 @@ export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ eve
                     <aside className="contact-aside">
                         {event.contactImage && <img className="contact-img" src={event.contactImage} alt="" />}
                         <ul className="contact-boxes-container">
-                            {event.contactPhone && <li className="contact-box">
+                            {/* the api sends the text "None" when there is no phone */}
+                            {event.contactPhone && event.contactPhone !== 'None' && <li className="contact-box">
                                 <span className="contact-box__icon"><FontAwesomeIcon icon={faPhone} /></span>
                                 <a href={`tel:${event.contactPhone}`} dir="ltr">{event.contactPhone}</a>
                             </li>}

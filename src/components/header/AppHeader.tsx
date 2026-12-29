@@ -44,7 +44,8 @@ export const AppHeader: React.FC<{ event: IEvent, existPage: string }> = ({ even
         }
     }, [isMenuOpen])
 
-    const headerClassName = ['site-header', isScrolled && 'is-scrolled', isMenuOpen && 'is-menu-open'].filter(Boolean).join(' ')
+    const isHome = isHomeRoot || pathname === `${basePath}/home`
+    const headerClassName = ['site-header', isHome && 'is-home', isScrolled && 'is-scrolled', isMenuOpen && 'is-menu-open'].filter(Boolean).join(' ')
 
     return (
         <header id="main-header" className={headerClassName}>

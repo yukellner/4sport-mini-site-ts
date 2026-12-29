@@ -9,16 +9,16 @@ import { Terms } from "./sections/Terms"
 import React from "react";
 
 
-export const DetailsModal: React.FC<{ event: IEvent, modalText: string }> = ({ event, modalText }) => {
+export const DetailsModal: React.FC<{ event: IEvent, modalText: string, isPast: boolean }> = ({ event, modalText, isPast }) => {
     return (
         <div className="details-modal">
-            <DynamicComponent event={event} modalText={modalText}/>
+            <DynamicComponent event={event} modalText={modalText} isPast={isPast}/>
         </div >
     )
 }
 
 
-export const DynamicComponent: React.FC<{ event: IEvent, modalText: string }> = ({ event, modalText }) => {
+export const DynamicComponent: React.FC<{ event: IEvent, modalText: string, isPast: boolean }> = ({ event, modalText, isPast }) => {
     return(
         <div>
             {(() => {
@@ -26,7 +26,7 @@ export const DynamicComponent: React.FC<{ event: IEvent, modalText: string }> = 
           case 'calendar':
             return <Calendar event={event}/>
           case 'results':
-            return <Results event={event} />
+            return <Results event={event} isPast={isPast} />
           case 'category':
             return <Category event={event} />
           case 'prize':

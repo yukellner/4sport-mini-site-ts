@@ -1,3 +1,4 @@
+import { IPastResult } from "../utils/past-results"
 import { CustomPageModel } from "./custom.page.model";
 import { IHeat } from "./Heat";
 import { ISponsor } from "./Sponsor";
@@ -6,6 +7,7 @@ import { ILink } from "./MSLink";
 export interface IEvent {
     eventId: number;
     codeName: string;
+    pastResults?: IPastResult[] | null;
     description: string;
     shortName: string;
     date: string;

@@ -1,7 +1,6 @@
 .contact-content {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: start;
     gap: clamp(1.5rem, 4vw, 2.5rem);
 
     @include until-desktop {
@@ -48,6 +47,12 @@
     display: flex;
     flex-wrap: wrap;
     column-gap: 0.5rem;
+
+    @include mobile {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+    }
 }
 
 .contact-aside {
@@ -63,6 +68,13 @@
     object-fit: cover;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
+
+    // takes the height left next to the form, so both columns end on the same line
+    @include desktop {
+        flex: 1 1 0;
+        min-height: 12rem;
+        aspect-ratio: auto;
+    }
 
     @include mobile {
         display: none;

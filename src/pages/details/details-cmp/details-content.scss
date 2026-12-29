@@ -81,33 +81,71 @@
     margin-top: 1.25rem;
 }
 
-.info-list {
+.past-results {
     display: grid;
-    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: 0.75rem;
 
-    li {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 0.75rem 1rem;
-        border-radius: var(--radius-sm);
-        background-color: var(--surface-muted);
+    .btn {
+        width: 100%;
     }
+}
 
-    span {
-        color: var(--text-muted);
+.schedule-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+
+    &:last-child {
+        padding-bottom: 0;
     }
 
     strong {
+        flex-shrink: 0;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
     }
+}
 
-    // the closing ceremony row comes right after the starts table
-    .table-wrap + & {
-        margin-top: 1rem;
+.category-group + .category-group {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+
+    .panel-subtitle {
+        margin-top: 0;
     }
+}
+
+.category-group .panel-subtitle:last-child {
+    margin-bottom: 0;
+}
+
+.category-row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+
+    & + & {
+        margin-top: 0.75rem;
+    }
+
+    .chip-list:first-child {
+        grid-column: 1 / -1;
+    }
+
+    @include mobile {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.category-row__title {
+    color: var(--text-muted);
+    font-weight: 500;
 }
 
 .category-group:first-of-type .panel-subtitle,
