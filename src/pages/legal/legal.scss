@@ -1,0 +1,29 @@
+.legal {
+    line-height: 1.75;
+
+    h2 {
+        margin-block: 2rem 0.5rem;
+        font-size: 1.25rem;
+    }
+
+    h2:first-child {
+        margin-block-start: 0;
+    }
+
+    p + p {
+        margin-block-start: 0.75rem;
+    }
+
+    ul {
+        display: grid;
+        gap: 0.625rem;
+        margin-block-start: 0.75rem;
+        padding-inline-start: 1.25rem;
+        list-style: disc;
+    }
+
+    a {
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+    }
+}
