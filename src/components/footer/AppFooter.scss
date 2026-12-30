@@ -1,37 +1,70 @@
-// one slim row on wide screens, two on phones
 .site-footer {
-    padding-block: 0.5rem calc(0.5rem + var(--cta-bar-height));
+    padding-block: 2rem calc(2rem + var(--cta-bar-height));
     background-color: var(--footer-bg);
     color: rgba(255, 255, 255, 0.7);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
 }
 
-.site-footer__inner {
+.site-footer__row {
     display: flex;
     align-items: center;
-    gap: 0.25rem 1.5rem;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+}
+
+.site-footer__row--bottom {
+    margin-block-start: 1.25rem;
+    padding-block-start: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.875rem;
 }
 
 .site-footer__brand {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: 0.75rem;
     color: #ffffff;
     font-weight: 600;
 
     img {
-        height: 32px;
+        height: 40px;
         width: auto;
-        max-width: 96px;
+        max-width: 120px;
         object-fit: contain;
-        border-radius: 8px;
+        border-radius: 10px;
     }
+}
+
+.site-footer__social {
+    display: flex;
+    gap: 0.625rem;
+
+    a,
+    span {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font-size: 1.125rem;
+        transition: background-color 0.2s;
+    }
+
+    a:hover {
+        background-color: rgba(255, 255, 255, 0.22);
+    }
+}
+
+.site-footer__legal {
+    display: flex;
+    gap: 1.5rem;
 }
 
 .site-footer__link {
     // tall enough to tap comfortably
     padding-block: 0.625rem;
-    white-space: nowrap;
     transition: color 0.2s;
 
     &:hover {
@@ -39,56 +72,15 @@
     }
 }
 
-.site-footer__legal {
-    display: flex;
-    gap: 1.25rem;
-    margin-inline-start: auto;
-}
-
-.site-footer__social {
-    display: flex;
-    // the icons sit inside their tap area, so line the last one up with the container edge
-    margin-inline-end: -0.75rem;
-
-    a,
-    span {
-        display: grid;
-        place-items: center;
-        width: 2.5rem;
-        height: 2.75rem;
-        font-size: 1.125rem;
-        transition: color 0.2s;
-    }
-
-    a:hover {
-        color: #ffffff;
-    }
-}
-
-@include until-desktop {
-    .site-footer__rights {
-        display: none;
-    }
-}
-
 @include mobile {
-    .site-footer__inner {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 0 0.5rem;
-        font-size: 0.8125rem;
+    .site-footer__row {
+        flex-direction: column;
+        text-align: center;
     }
 
-    .site-footer__brand {
-        font-size: 0.875rem;
-    }
-
-    .site-footer__social {
-        grid-area: 1 / 2;
-        justify-self: end;
-    }
-
-    .site-footer__legal {
-        gap: 0.75rem;
+    // the legal links come first, the copyright closes the page
+    .site-footer__row--bottom {
+        flex-direction: column-reverse;
+        gap: 0;
     }
 }

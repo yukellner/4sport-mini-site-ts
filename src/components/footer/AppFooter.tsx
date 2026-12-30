@@ -18,29 +18,33 @@ export const AppFooter: React.FC<{event: IEvent}> = ({event}) => {
 
     return (
         <footer id="footer-container" className="site-footer">
-            <div className="container site-footer__inner">
-                <div className="site-footer__brand">
-                    <img src={event.logo} alt="" />
-                    <span>{event.shortName || event.description}</span>
+            <div className="container">
+                <div className="site-footer__row">
+                    <div className="site-footer__brand">
+                        <img src={event.logo} alt="" />
+                        <span>{event.shortName || event.description}</span>
+                    </div>
+                    <ul className="site-footer__social">
+                        {socialLinks.map(({ name, icon, url }) =>
+                            <li key={name}>
+                                {url ?
+                                    <a href={url} target="_blank" rel="noreferrer" aria-label={`${name}, נפתח בחלון חדש`}>
+                                        <FontAwesomeIcon icon={icon} />
+                                    </a> :
+                                    <span><FontAwesomeIcon icon={icon} /></span>}
+                            </li>
+                        )}
+                    </ul>
                 </div>
-                <a className="site-footer__link site-footer__copyright" href="http://www.4sport.co.il">
-                    © {year} <span className="site-footer__rights">כל הזכויות שמורות ל</span>4ספורט בע״מ
-                </a>
-                <nav className="site-footer__legal" aria-label="מידע משפטי">
-                    <Link className="site-footer__link" to={`/${codeName}/terms`}>תנאי שימוש</Link>
-                    <Link className="site-footer__link" to={`/${codeName}/privacy`}>מדיניות פרטיות</Link>
-                </nav>
-                <ul className="site-footer__social">
-                    {socialLinks.map(({ name, icon, url }) =>
-                        <li key={name}>
-                            {url ?
-                                <a href={url} target="_blank" rel="noreferrer" aria-label={`${name}, נפתח בחלון חדש`}>
-                                    <FontAwesomeIcon icon={icon} />
-                                </a> :
-                                <span><FontAwesomeIcon icon={icon} /></span>}
-                        </li>
-                    )}
-                </ul>
+                <div className="site-footer__row site-footer__row--bottom">
+                    <a className="site-footer__link" href="http://www.4sport.co.il">
+                        © {year} כל הזכויות שמורות ל4ספורט בע״מ
+                    </a>
+                    <nav className="site-footer__legal" aria-label="מידע משפטי">
+                        <Link className="site-footer__link" to={`/${codeName}/terms`}>תנאי שימוש</Link>
+                        <Link className="site-footer__link" to={`/${codeName}/privacy`}>מדיניות פרטיות</Link>
+                    </nav>
+                </div>
             </div>
         </footer>
 

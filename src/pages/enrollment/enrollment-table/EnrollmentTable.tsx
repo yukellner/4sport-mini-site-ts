@@ -17,12 +17,9 @@ export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
                         <tr>
                             <th>מקצה</th>
                             {pricePeriods.map(period => <th key={period.priceIndex}>
-                                <div className="th-label">
-                                    {period.label}<span className="desktop-text"> עד תאריך</span>
-                                </div>
+                                <div className="th-label">{period.label}</div>
                                 <div className="th-date">
-                                    <span className="mobile-text">עד </span>
-                                    {period.until.split(' ')[0]}{' '}
+                                    עד {period.until.split(' ')[0]}{' '}
                                     <span className="th-time">{period.until.split(' ')[1]}</span>
                                 </div>
                             </th>)}
