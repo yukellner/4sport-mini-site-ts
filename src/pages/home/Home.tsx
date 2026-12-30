@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { IEvent } from "../../models/Event";
 import { HomePageCmp } from "./home-page-cmp/HomePageCmp";
 import { Heats } from "./heats/Heats";
+import { Memorial } from "./memorial/Memorial";
 import { EgudCmp } from "./egud-cmp/EgudCmp";
 
 export const Home:React.FC<{event: IEvent, pageHeader: Function}> = ({event, pageHeader}) => {
@@ -18,6 +19,7 @@ export const Home:React.FC<{event: IEvent, pageHeader: Function}> = ({event, pag
             <HomePageCmp event={event}/>
             {(event.tavTeken===1) && <EgudCmp event={event}/>}
             <Heats event={event}/>
+            <Memorial event={event}/>
         </div >
     )
 }

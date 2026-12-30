@@ -107,7 +107,6 @@
         max-height: 100%;
         border-radius: var(--radius-sm);
         box-shadow: var(--shadow-lg);
-        pointer-events: none;
         -webkit-user-select: none;
         user-select: none;
         animation: pop-in 0.25s var(--ease-out) backwards;

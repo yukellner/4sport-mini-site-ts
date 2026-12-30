@@ -18,6 +18,11 @@ const WSPGallery: React.FC<{ galleryImages: IGallery }> = ({ galleryImages }) =>
     setOpenModal(false)
   }
 
+  // A click anywhere but on the image or a button closes it
+  const handleBackdropClick = (ev: React.MouseEvent) => {
+    if (!(ev.target as Element).closest('img, button')) handleCloseModal()
+  }
+
   // Previous Image
   const prevSlide = () => {
     slideNumber === 0
@@ -52,7 +57,7 @@ const WSPGallery: React.FC<{ galleryImages: IGallery }> = ({ galleryImages }) =>
   return (
       <div>
         {openModal &&
-            <div className='sliderWrap'>
+            <div className='sliderWrap' onClick={handleBackdropClick}>
               <button type="button" className="btnClose" aria-label="סגירה" onClick={handleCloseModal}>
                 <FontAwesomeIcon icon={faXmark} />
               </button>
@@ -64,7 +69,7 @@ const WSPGallery: React.FC<{ galleryImages: IGallery }> = ({ galleryImages }) =>
               </button>
 
               <div className='fullScreenImage'>
-                <img key={slideNumber} src={galleryImages.gallery[slideNumber].original} alt='' />
+                <img key={slideNumber} src={galleryImages.gallery[slideNumber].original} alt='' draggable={false} />
               </div>
               <div className="slider-counter" dir="ltr">{slideNumber + 1} / {imagesCount}</div>
             </div>

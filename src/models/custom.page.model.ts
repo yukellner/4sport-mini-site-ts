@@ -1,5 +1,5 @@
 export interface CustomPageModel {
     content: string;
-    images: [];
+    images?: string[] | null;
     name: string;
 }
