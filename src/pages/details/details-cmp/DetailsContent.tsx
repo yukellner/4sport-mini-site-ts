@@ -2,6 +2,7 @@ import { IEvent } from "../../../models/Event"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCalendarDays, faFileMedical, faFile, faAward, faVenusMars, faLocationDot, faStopwatch} from '@fortawesome/free-solid-svg-icons'
 import { useEffect, useState } from "react"
+import { getParagraphs } from "../../../utils/html-text"
 import { getPastResults } from "../../../utils/past-results"
 import { DetailsModal } from "./DetailsModal"
 
@@ -27,8 +28,8 @@ export const DetailsContent: React.FC<{ event: IEvent,target: number }> = ({ eve
         { name: 'category', title: 'קטגוריות', icon: faVenusMars, isShown: true },
         { name: 'results', title: 'תוצאות', icon: faStopwatch, isShown: isPast || getPastResults(event).length > 0 },
         { name: 'location', title: 'הגעה', icon: faLocationDot, isShown: !!event.wazeDirection },
-        { name: 'terms', title: 'תקנון', icon: faFile, isShown: !!event.termLinks },
-        { name: 'medical', title: 'הצהרת בריאות', icon: faFileMedical, isShown: !!event.medicalLinks },
+        { name: 'terms', title: 'תקנון', icon: faFile, isShown: !!event.termLinks?.length || getParagraphs(event.terms).length > 0 },
+        { name: 'medical', title: 'הצהרת בריאות', icon: faFileMedical, isShown: !!event.medicalLinks?.length },
     ]
 
     return (

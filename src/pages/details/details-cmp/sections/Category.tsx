@@ -7,9 +7,9 @@ export const Category: React.FC<{ event: IEvent }> = ({ event }) => {
         <div className="resaluts-container">
             <div className="categories">
                 <h2 className="panel-title">קטגוריות</h2>
-                {getHeatsCategories(event.heats).map((heat, index) =>
+                {getHeatsCategories(event).map((heat, index) =>
                     <div key={index} className="category-group">
-                        <h3 className="panel-subtitle">מקצה {heat.title}</h3>
+                        <h3 className="panel-subtitle">{heat.title}</h3>
                         {heat.groups.map(group =>
                             <div key={group.title} className="category-row">
                                 {group.title && <span className="category-row__title">{group.title}</span>}

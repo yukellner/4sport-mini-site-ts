@@ -4,9 +4,7 @@
 
 @include until-desktop {
     :root {
-        // the safe area is the home indicator strip on iPhones, 0 elsewhere. It needs viewport-fit=cover in index.html
-        --cta-bar-bottom: max(1rem, calc(0.375rem + env(safe-area-inset-bottom, 0px)));
-        --cta-bar-height: calc(4rem + var(--cta-bar-bottom));
+        --cta-bar-height: 4.75rem;
     }
 
     .mobile-cta-bar {
@@ -19,7 +17,7 @@
         justify-content: space-between;
         gap: 1rem;
         min-height: var(--cta-bar-height);
-        padding: 0.75rem max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right)) var(--cta-bar-bottom);
+        padding: 0.75rem clamp(1rem, 4vw, 2rem) max(0.75rem, env(safe-area-inset-bottom));
         border-top: 1px solid var(--border);
         background-color: rgba(255, 255, 255, 0.9);
         backdrop-filter: saturate(180%) blur(14px);

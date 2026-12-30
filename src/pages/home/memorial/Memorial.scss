@@ -1,17 +1,13 @@
-// deliberately quiet: no event colors and no movement
+// deliberately quiet: no event colors and no movement. The dark band sets it apart from the sections around it
 .memorial {
-    padding-block-start: 0;
+    background-color: var(--footer-bg);
+    color: rgba(255, 255, 255, 0.82);
 }
 
-.memorial__card {
+.memorial__layout {
     display: flex;
     align-items: center;
     gap: clamp(1.75rem, 5vw, 3.5rem);
-    padding: clamp(1.75rem, 5vw, 3.5rem);
-    border-radius: var(--radius-lg);
-    background-color: var(--footer-bg);
-    color: rgba(255, 255, 255, 0.82);
-    box-shadow: var(--shadow);
 
     @include mobile {
         flex-direction: column;

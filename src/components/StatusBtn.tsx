@@ -1,12 +1,13 @@
 import { IEvent } from "../models/Event";
 import { getEventDateMs } from "../utils/event-date";
 
+/** The race day has arrived, whatever status the API still sends. */
+export const isExpired = (event: IEvent) => getEventDateMs(event) < Date.now()
 
 export const StatusBtn: React.FC<{ event: IEvent, goToRegistration?: () => void, className?: string }> = ({ event, goToRegistration, className = 'btn-primary' }) => {
-    const isExpired = getEventDateMs(event) < Date.now()
     const btnClassName = `btn ${className}`
 
-    if (isExpired) return <a className={btnClassName} href={event.resultsUrl}>לחץ לתוצאות</a>
+    if (isExpired(event)) return <a className={btnClassName} href={event.resultsUrl}>לחץ לתוצאות</a>
 
     if (event.status === "registration") {
         return goToRegistration
