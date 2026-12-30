@@ -34,4 +34,29 @@
         border-radius: var(--radius);
         background-color: var(--surface-muted);
     }
+
+    // The embedded map picks its own zoom from the space it gets, so bigger is also closer
+    .map-frame {
+        --map-height: clamp(30rem, 85vh, 54rem);
+        height: var(--map-height);
+        overflow: hidden;
+        border-radius: var(--radius);
+
+        iframe {
+            height: 100%;
+        }
+
+        // On a phone the map is laid out wider and scaled down, so the route fills more of it
+        @media (max-width: 639.98px) {
+            --map-height: 27rem;
+            margin-inline: -0.75rem;
+
+            iframe {
+                width: 160%;
+                height: 160%;
+                transform: scale(0.625);
+                transform-origin: top right;
+            }
+        }
+    }
 }

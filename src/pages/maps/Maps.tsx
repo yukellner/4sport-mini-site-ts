@@ -11,7 +11,7 @@ export const Maps: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event,
     return (
         <div className="main-maps min-height">
             <HeaderTitle titleText={'מפות ומסלולים'} />
-            <div className="container container--narrow section--tight maps-list">
+            <div className="container section--tight maps-list">
                 {!hasMaps && <div className="card map-container">
                     <p className="map-pending">המפות יפורסמו בקרוב</p>
                 </div>}
@@ -24,15 +24,14 @@ export const Maps: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event,
 
                         {!heat.mapUrl ?
                             <p className="map-pending">המפה תפורסם בקרוב</p> : heat.mapIframe === 1 ?
-                            <iframe
+                            <div className="map-frame"><iframe
                                 className="alltrails"
                                 src={heat.mapUrl}
                                 width="100%"
-                                height="400"
                                 frameBorder="0"
                                 scrolling="no"
                                 title="AllTrails: Trail Guides and Maps for Hiking, Camping, and Running">
-                            </iframe> : <div><img width={"100%"} src={heat.mapUrl} alt={`מפת המסלול: ${heat.description}`} loading="lazy" />
+                            </iframe></div> : <div><img width={"100%"} src={heat.mapUrl} alt={`מפת המסלול: ${heat.description}`} loading="lazy" />
                             </div>
                         }
                     </div>

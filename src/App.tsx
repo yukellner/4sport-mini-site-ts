@@ -13,6 +13,8 @@ import { Enrollment } from './pages/enrollment/Enrollment';
 import ScrollToTop from "./components/ScrollToTop";
 import { Gallery } from "./pages/gallery/Gallery";
 import { Info } from "./pages/info/Info";
+import { Privacy } from "./pages/legal/Privacy";
+import { Terms } from "./pages/legal/Terms";
 import Favicon from "react-favicon";
 import { MobileCtaBar } from "./components/mobile-cta-bar/MobileCtaBar";
 import TagManager from 'react-gtm-module'
@@ -111,6 +113,8 @@ function App() {
                         <Route path={`/details`} element={<Details target={DATE_IN_MS} event={event} pageHeader={pageHeader}/>}/>
                         {event.showMaps && <Route path={`/maps`} element={<Maps event={event} pageHeader={pageHeader}/>}/>}
                         <Route path={`/gallery`} element={<Gallery event={event} pageHeader={pageHeader}/>}/>
+                        <Route path={`/terms`} element={<Terms pageHeader={pageHeader}/>}/>
+                        <Route path={`/privacy`} element={<Privacy pageHeader={pageHeader}/>}/>
                         {event.customPage && <Route path={`/${event.customPage.name}`} element={<Info event={event} custom={event.customPage} pageHeader={pageHeader}/>}/>}
                     </Routes>
                 </main>
