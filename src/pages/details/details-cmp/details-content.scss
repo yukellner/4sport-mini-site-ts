@@ -5,10 +5,36 @@
     min-width: 0;
 }
 
+// The tabs always fill the whole row, so they line up with the content below whatever their number
 .details-icons {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    display: flex;
     gap: 0.75rem;
+
+    .details-tab {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    // three in a row, and rows of two or four when that splits them more evenly
+    @include mobile {
+        flex-wrap: wrap;
+
+        .details-tab {
+            flex-basis: 30%;
+        }
+
+        .details-tab:first-child:nth-last-child(4),
+        .details-tab:first-child:nth-last-child(4) ~ .details-tab {
+            flex-basis: 40%;
+        }
+
+        .details-tab:first-child:nth-last-child(7),
+        .details-tab:first-child:nth-last-child(7) ~ .details-tab {
+            flex-basis: 21%;
+            padding-inline: 0.125rem;
+            font-size: 0.875rem;
+        }
+    }
 }
 
 .details-tab {

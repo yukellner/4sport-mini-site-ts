@@ -25,6 +25,10 @@ export interface IEvent {
     trafficText?: string | null;
     mainVideo?: string | null;
     mainVideoMobile?: string | null;
+    facebook?: string | null;
+    instagram?: string | null;
+    tiktok?: string | null;
+    youtube?: string | null;
     gatheringTime: string;
     detailsImage: string;
     enrollmentInclude:string;
@@ -52,7 +56,7 @@ export interface IEvent {
     coverImages: string[];
     gallery: string;
     generalGallery: string;
-    wazeDirection: string;
+    wazeDirection?: string | null;
     showMaps:number,
     gtmId?: string,
     tavTeken: number

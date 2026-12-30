@@ -1,20 +1,26 @@
 import { IEvent } from "../../models/Event"
+import { toHref } from "../../utils/link"
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFacebookF, faInstagram, faTiktok } from "@fortawesome/free-brands-svg-icons";
+import { faFacebookF, faInstagram, faTiktok, faYoutube } from "@fortawesome/free-brands-svg-icons";
 
 const year = new Date().getFullYear()
 
-// Fill in the page addresses here. An icon without an address is shown but isn't a link
-const socialLinks = [
-    { name: 'פייסבוק', icon: faFacebookF, url: '' },
-    { name: 'אינסטגרם', icon: faInstagram, url: '' },
-    { name: 'טיקטוק', icon: faTiktok, url: '' },
-]
+/** The event's social pages. Networks without an address are left out */
+const getSocialLinks = (event: IEvent) => [
+    { name: 'פייסבוק', icon: faFacebookF, url: event.facebook },
+    { name: 'אינסטגרם', icon: faInstagram, url: event.instagram },
+    { name: 'טיקטוק', icon: faTiktok, url: event.tiktok },
+    { name: 'יוטיוב', icon: faYoutube, url: event.youtube },
+].flatMap(({ url, ...link }) => {
+    const href = toHref(url)
+    return href ? [{ ...link, url: href }] : []
+})
 
 export const AppFooter: React.FC<{event: IEvent}> = ({event}) => {
     const { codeName } = useParams()
+    const socialLinks = getSocialLinks(event)
 
     return (
         <footer id="footer-container" className="site-footer">
@@ -24,17 +30,15 @@ export const AppFooter: React.FC<{event: IEvent}> = ({event}) => {
                         <img src={event.logo} alt="" />
                         <span>{event.shortName || event.description}</span>
                     </div>
-                    <ul className="site-footer__social">
+                    {socialLinks.length > 0 && <ul className="site-footer__social">
                         {socialLinks.map(({ name, icon, url }) =>
                             <li key={name}>
-                                {url ?
-                                    <a href={url} target="_blank" rel="noreferrer" aria-label={`${name}, נפתח בחלון חדש`}>
-                                        <FontAwesomeIcon icon={icon} />
-                                    </a> :
-                                    <span><FontAwesomeIcon icon={icon} /></span>}
+                                <a href={url} target="_blank" rel="noreferrer" aria-label={`${name}, נפתח בחלון חדש`}>
+                                    <FontAwesomeIcon icon={icon} />
+                                </a>
                             </li>
                         )}
-                    </ul>
+                    </ul>}
                 </div>
                 <div className="site-footer__row site-footer__row--bottom">
                     <a className="site-footer__link" href="http://www.4sport.co.il">

@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCalendarDays, faFileMedical, faFile, faAward, faVenusMars, faLocationDot, faStopwatch} from '@fortawesome/free-solid-svg-icons'
 import { useEffect, useState } from "react"
 import { getParagraphs } from "../../../utils/html-text"
+import { toHref } from "../../../utils/link"
 import { getPastResults } from "../../../utils/past-results"
 import { DetailsModal } from "./DetailsModal"
 
@@ -27,7 +28,7 @@ export const DetailsContent: React.FC<{ event: IEvent,target: number }> = ({ eve
         { name: 'prize', title: 'פרסים', icon: faAward, isShown: totalPrizes > 0 },
         { name: 'category', title: 'קטגוריות', icon: faVenusMars, isShown: true },
         { name: 'results', title: 'תוצאות', icon: faStopwatch, isShown: isPast || getPastResults(event).length > 0 },
-        { name: 'location', title: 'הגעה', icon: faLocationDot, isShown: !!event.wazeDirection },
+        { name: 'location', title: 'הגעה', icon: faLocationDot, isShown: !!toHref(event.wazeDirection) },
         { name: 'terms', title: 'תקנון', icon: faFile, isShown: !!event.termLinks?.length || getParagraphs(event.terms).length > 0 },
         { name: 'medical', title: 'הצהרת בריאות', icon: faFileMedical, isShown: !!event.medicalLinks?.length },
     ]
