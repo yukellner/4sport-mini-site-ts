@@ -4,12 +4,14 @@ import { Link } from "react-router-dom";
 import { StatusBtn } from "../../../components/StatusBtn";
 import CountdownTimer from "../../../components/countdown/CountdownTimer";
 import { IEvent } from "../../../models/Event"
+import { HeroVideo } from "./HeroVideo";
 import { formatEventDate, getEventDateMs } from "../../../utils/event-date";
 
 export const HomePageCmp: React.FC<{ event: IEvent }> = ({ event }) => {
     return (
         <section className="hero">
             <div className="hero__bg"></div>
+            <HeroVideo event={event} />
             <div className="container hero__content">
                 {(event.status === 'registration') && <span className="hero__badge">ההרשמה בעיצומה!</span>}
                 <h1 className="hero__title">{event.description}</h1>

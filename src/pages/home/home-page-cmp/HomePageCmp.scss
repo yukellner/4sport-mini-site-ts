@@ -30,6 +30,42 @@
     animation: slow-zoom 12s var(--ease-out) backwards;
 }
 
+.hero__video {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.8s;
+    pointer-events: none;
+
+    &.is-playing {
+        opacity: 1;
+    }
+}
+
+// a video gets a lighter shade than the image, kept darker only behind the text
+.hero:has(.hero__video.is-playing) {
+    &::after {
+        background:
+            linear-gradient(270deg, rgba(8, 12, 22, 0.35) 0%, transparent 60%),
+            linear-gradient(180deg, transparent 0%, rgba(8, 12, 22, 0.12) 40%, rgba(8, 12, 22, 0.6) 100%);
+    }
+
+    .hero__title,
+    .hero__meta,
+    .status-note {
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 2px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .countdown__item,
+    .btn-glass {
+        background-color: rgba(8, 12, 22, 0.35);
+    }
+}
+
 .hero__content {
     display: flex;
     flex-direction: column;

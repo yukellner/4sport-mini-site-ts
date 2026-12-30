@@ -18,6 +18,8 @@ export interface IEvent {
     foregroundColor: string;
     comments:string;
     coverImage: string;
+    mainVideo?: string | null;
+    mainVideoMobile?: string | null;
     gatheringTime: string;
     detailsImage: string;
     enrollmentInclude:string;
