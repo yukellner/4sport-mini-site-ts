@@ -17,6 +17,9 @@ type Block =
 
 const cleanText = (node: Node) => (node.textContent || '').replace(/\s+/g, ' ').trim()
 
+// Keeps a range such as 06:30-09:30 on one line, and a period or comma next to the word before it
+const tidyText = (text: string) => text.replace(/(\d)-(?=\d)/g, '$1\u2060-\u2060').replace(/\s+([.,])(?=\s|$)/g, '$1')
+
 const styleOf = (element: Element) => element.getAttribute('style') || ''
 
 const isBold = (element: Element) => /^(STRONG|B)$/.test(element.tagName) || /font-weight:\s*(bold|[6-9]00)/i.test(styleOf(element))
@@ -59,7 +62,7 @@ const getBlocks = (root: Element): Block[] => Array.from(root.childNodes).flatMa
 const safeUrl = (url: string | null, protocols: RegExp) => url && protocols.test(url.trim()) ? url.trim() : undefined
 
 const renderInline = (node: Node, key: number, keepBold: boolean): ReactNode => {
-    if (node.nodeType === Node.TEXT_NODE) return (node.textContent || '').replace(/\s+/g, ' ')
+    if (node.nodeType === Node.TEXT_NODE) return tidyText((node.textContent || '').replace(/\s+/g, ' '))
     if (!(node instanceof Element) || /^(SCRIPT|STYLE)$/.test(node.tagName)) return null
 
     if (node.tagName === 'BR') return <br key={key} />
@@ -88,8 +91,11 @@ const hasBrokenBold = (element: Element) => Array.from(element.querySelectorAll(
 const renderLine = (element: Element) =>
     renderChildren(element, !everyText(element, isBold) && !hasBrokenBold(element))
 
+// A field filled with plain text keeps its lines
+const toHtml = (text: string) => /<[a-z][^>]*>/i.test(text) ? text : text.split(/[\r\n]+/).map(line => `<p>${line}</p>`).join('')
+
 export const RichText: React.FC<{ html: string }> = ({ html }) => {
-    const blocks = getBlocks(new DOMParser().parseFromString(html, 'text/html').body)
+    const blocks = getBlocks(new DOMParser().parseFromString(toHtml(html), 'text/html').body)
     const content: ReactNode[] = []
 
     for (let i = 0; i < blocks.length; i++) {
@@ -112,7 +118,7 @@ export const RichText: React.FC<{ html: string }> = ({ html }) => {
                     <tr key={index}>{Array.from(row.children).map((cell, cellIndex) => <td key={cellIndex}>{renderLine(cell)}</td>)}</tr>)}
             </tbody></table></div>)
         } else if (block.type === 'text') {
-            content.push(<p key={i}>{block.text}</p>)
+            content.push(<p key={i}>{tidyText(block.text)}</p>)
         } else if (block.type === 'heading') {
             // a heading right under another one introduces the lines after it
             content.push(previous?.type === 'heading'

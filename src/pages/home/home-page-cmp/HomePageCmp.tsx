@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCalendarDays, faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
-import { StatusBtn } from "../../../components/StatusBtn";
+import { isExpired, StatusBtn } from "../../../components/StatusBtn";
 import CountdownTimer from "../../../components/countdown/CountdownTimer";
 import { IEvent } from "../../../models/Event"
 import { HeroVideo } from "./HeroVideo";
@@ -13,7 +13,7 @@ export const HomePageCmp: React.FC<{ event: IEvent }> = ({ event }) => {
             <div className="hero__bg"></div>
             <HeroVideo event={event} />
             <div className="container hero__content">
-                {(event.status === 'registration') && <span className="hero__badge">ההרשמה בעיצומה!</span>}
+                {event.status === 'registration' && !isExpired(event) && <span className="hero__badge">ההרשמה בעיצומה!</span>}
                 <h1 className="hero__title">{event.description}</h1>
                 <ul className="hero__meta">
                     <li>

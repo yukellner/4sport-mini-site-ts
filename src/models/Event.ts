@@ -19,8 +19,10 @@ export interface IEvent {
     comments:string;
     coverImage: string;
     /** Rich text (html) */
+    homePageText?: string | null;
     memorialText?: string | null;
     memorialImage?: string | null;
+    trafficText?: string | null;
     mainVideo?: string | null;
     mainVideoMobile?: string | null;
     gatheringTime: string;

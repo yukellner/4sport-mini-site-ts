@@ -1,4 +1,7 @@
+import { IEvent } from "../models/Event";
 import { IHeat } from "../models/Heat";
+import { ISection } from "../models/Section";
+import { getDistance } from "./heat-name";
 
 type Gender = 'male' | 'female'
 
@@ -43,9 +46,9 @@ const parseCategory = (description: string): { name: string, gender?: Gender } =
 }
 
 // the same category for men and for women becomes one category with both genders
-const mergeCategories = (heat: IHeat): ICategory[] => {
+const mergeCategories = (sections: ISection[]): ICategory[] => {
     const categories = new Map<string, ICategory>()
-    heat.sections?.forEach(section => {
+    sections.forEach(section => {
         const { name, gender } = parseCategory(section.description)
         const category = categories.get(name) || { name, genders: new Set<Gender>() }
         if (gender) category.genders.add(gender)
@@ -67,9 +70,9 @@ const groupByGender = (categories: ICategory[]): ICategoryGroup[] => {
 }
 
 // a heat without categories gets no groups
-export const getHeatsCategories = (heats: IHeat[]): IHeatCategories[] => {
+const getSeparateHeats = (heats: IHeat[]): IHeatCategories[] => {
     const shownHeats = heats.filter(heat => !heat.amami)
-        .map(heat => ({ title: heat.description.trim(), categories: mergeCategories(heat) }))
+        .map(heat => ({ title: heat.description.trim(), categories: mergeCategories(heat.sections ?? []) }))
     const allCategories = shownHeats.flatMap(heat => heat.categories)
     const emptyHeatTitles = shownHeats.filter(heat => heat.categories.length === 0).map(heat => heat.title)
 
@@ -82,4 +85,32 @@ export const getHeatsCategories = (heats: IHeat[]): IHeatCategories[] => {
         }
         return { title, groups: groupByGender(categories.filter(category => !emptyHeatTitles.includes(category.name))) }
     })
+}
+
+// Events whose heats all run one distance and share one list of categories
+const SINGLE_LIST_EVENTS = ['kfarsaba']
+
+// One list for all the runners, and after it the heats that have a category of their own (e.g. handcycles)
+const getSingleList = (heats: IHeat[], distance: string): IHeatCategories[] => {
+    const categories = mergeCategories(heats.flatMap(heat => heat.sections ?? []))
+    const heatNames = heats.map(heat => heat.description)
+    const isOwnHeat = ({ name }: ICategory) => name !== '' && heatNames.some(heatName => heatName.includes(name))
+
+    return [
+        { title: `ריצה ${distance} ק"מ`, groups: groupByGender(categories.filter(category => !isOwnHeat(category))) },
+        ...categories.filter(isOwnHeat).map(({ name, genders }) => ({
+            title: `${name} ${distance} ק"מ`,
+            groups: [{ title: '', categories: [genders.has('male') && GROUP_TITLES.male, genders.has('female') && GROUP_TITLES.female].filter(Boolean) as string[] }]
+        }))
+    ].filter(({ groups }) => groups.some(group => group.categories.length > 0))
+}
+
+export const getHeatsCategories = ({ codeName, heats }: IEvent): IHeatCategories[] => {
+    const shownHeats = heats.filter(heat => !heat.amami)
+    const distance = shownHeats[0] && getDistance(shownHeats[0].description)
+    const isSingleList = SINGLE_LIST_EVENTS.includes(codeName) && distance && shownHeats.every(heat => getDistance(heat.description) === distance)
+
+    return isSingleList
+        ? getSingleList(shownHeats, distance)
+        : getSeparateHeats(heats).map(heat => ({ ...heat, title: `מקצה ${heat.title}` }))
 }

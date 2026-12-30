@@ -12,9 +12,9 @@ export const Memorial: React.FC<{ event: IEvent }> = ({ event }) => {
     const story = name ? paragraphs.slice(1) : paragraphs
 
     return (
-        <section className="section section--tight memorial">
+        <section className="section memorial">
             <div className="container container--narrow">
-                <article className="memorial__card">
+                <article className="memorial__layout">
                     <img className="memorial__image" src={event.memorialImage} alt={name || ''} loading="lazy" />
                     <div className="memorial__content">
                         <h2>

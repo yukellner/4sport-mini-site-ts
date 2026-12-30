@@ -1,11 +1,13 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 import { IEvent } from "../../../models/Event"
+import { isExpired } from "../../../components/StatusBtn"
 import React from "react"
 import { getPricePeriods } from "../../../utils/price-periods"
 
 export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
     const pricePeriods = getPricePeriods(event)
+    const isPast = isExpired(event)
 
     return (
         <div className="container container--narrow section--tight enrollment-table">
@@ -63,15 +65,16 @@ export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
             </div>
 
             <div className="enrollment-actions">
-                {(event.status === 'registration') ?
+                {(event.status === 'registration' && !isPast) ?
                     <a className="btn btn-primary btn-lg" href={event.registrationUrl}>לחץ להרשמה</a>
                     :
                     <h2 className="status-note">ההרשמה הסתיימה</h2>}
+                {isPast && event.resultsUrl && <a className="btn btn-primary btn-lg" href={event.resultsUrl}>לחץ לתוצאות</a>}
                 {event.showParticipants != 0 &&
                     <a className="btn btn-outline btn-lg" href={event.participantsListUrl}>לחץ לרשימת המשתתפים</a>}
             </div>
 
-            {!event.isRegistrationInEventDay &&
+            {!event.isRegistrationInEventDay && !isPast &&
                 <p className="callout">
                     <FontAwesomeIcon icon={faCircleInfo} />
                     לא תתאפשר הרשמה במקום ביום האירוע

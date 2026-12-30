@@ -89,7 +89,7 @@
         .btnPrev,
         .btnNext {
             top: auto;
-            bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+            bottom: 1.25rem;
             transform: none;
         }
     }
