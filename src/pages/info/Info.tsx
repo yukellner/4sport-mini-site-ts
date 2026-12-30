@@ -12,16 +12,12 @@ export const Info: React.FC<{ event: IEvent,custom: CustomPageModel,  pageHeader
         <div className="min-height">
             <HeaderTitle titleText={custom.name} />
             <div className="container section--tight main-info">
-                <div className="info-content">
-                    <h2>Lorem ipsum dolor sit amet.</h2>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae neque recusandae dolore laborum tenetur laboriosam nam aspernatur? Nisi dignissimos ea enim quae modi alias deleniti dolorum, aliquam eaque, suscipit dolor!
-                </div>
-                <div className="img-bottom">
-                    <img src="https://source.unsplash.com/WLUHO9A_xik/1600x900"></img>
-                </div>
-                <div className="img-top">
-                    <img src="https://source.unsplash.com/WLUHO9A_xik/1600x900"></img>
-                </div>
+                {custom.content && <div className="info-content">{custom.content}</div>}
+                {custom.images?.map((image, index) =>
+                    <div key={image} className={index % 2 ? 'img-top' : 'img-bottom'}>
+                        <img src={image} alt="" />
+                    </div>
+                )}
             </div>
         </div>
     )

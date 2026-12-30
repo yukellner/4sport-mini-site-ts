@@ -18,6 +18,9 @@ export interface IEvent {
     foregroundColor: string;
     comments:string;
     coverImage: string;
+    /** Rich text (html) */
+    memorialText?: string | null;
+    memorialImage?: string | null;
     mainVideo?: string | null;
     mainVideoMobile?: string | null;
     gatheringTime: string;
