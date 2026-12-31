@@ -222,6 +222,12 @@
     margin-top: 0;
 }
 
+.prize-group + .prizes-text {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
 .location-container {
     text-align: center;
 }
@@ -253,11 +259,29 @@
 }
 
 .location-container__map {
-    display: block;
+    // a hidden lazy map isn't downloaded
+    display: none;
     width: 100%;
     height: 20rem;
     margin-top: 1.25rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background-color: var(--surface-muted);
+
+    @include mobile {
+        display: block;
+    }
+}
+
+.location-container__traffic {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    text-align: start;
+
+    > h3 {
+        margin-bottom: 0.875rem;
+        font-size: 1.25rem;
+        text-align: center;
+    }
 }

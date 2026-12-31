@@ -369,6 +369,20 @@ img {
     }
 }
 
+.traffic-files {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+
+    @include mobile {
+        .btn {
+            flex: 1 1 100%;
+        }
+    }
+}
+
 // UTILITIES
 
 @include until-desktop {

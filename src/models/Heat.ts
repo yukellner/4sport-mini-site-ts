@@ -15,6 +15,8 @@ export interface IHeat {
     amami: number;
     routeDescription: string;
     showMap:number
+    /** 0 hides the heat's card on the home page */
+    visibleOnMinisite?: number
     mapIframe:number
 }
 

@@ -1,0 +1,49 @@
+.moments {
+    background-color: var(--surface);
+}
+
+// one large photo beside four small ones; on phones it sits above them
+.moments__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: repeat(2, clamp(9rem, 17vw, 13.5rem));
+    gap: 0.875rem;
+
+    @include mobile {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 14rem 7.5rem 7.5rem;
+        gap: 0.5rem;
+    }
+}
+
+.moments__photo {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--surface-muted);
+
+    &:first-child {
+        grid-row: span 2;
+
+        @include mobile {
+            grid-row: auto;
+            grid-column: 1 / -1;
+        }
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s var(--ease-out);
+    }
+
+    &:hover img {
+        transform: scale(1.04);
+    }
+}
+
+.moments__more {
+    margin-top: 1.75rem;
+    text-align: center;
+}

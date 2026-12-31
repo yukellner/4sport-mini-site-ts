@@ -69,7 +69,7 @@ const groupByGender = (categories: ICategory[]): ICategoryGroup[] => {
     ].filter(group => group.categories.length > 0)
 }
 
-// a heat without categories gets no groups
+// a heat without categories is left out
 const getSeparateHeats = (heats: IHeat[]): IHeatCategories[] => {
     const shownHeats = heats.filter(heat => !heat.amami)
         .map(heat => ({ title: heat.description.trim(), categories: mergeCategories(heat.sections ?? []) }))
@@ -84,10 +84,10 @@ const getSeparateHeats = (heats: IHeat[]): IHeatCategories[] => {
             return { title, groups: groupByGender(misplaced).filter(group => group.title).map(group => ({ ...group, categories: [] })) }
         }
         return { title, groups: groupByGender(categories.filter(category => !emptyHeatTitles.includes(category.name))) }
-    })
+    }).filter(({ groups }) => groups.length > 0)
 }
 
-// Events whose heats all run one distance and share one list of categories
+// Events whose heats with categories all run one distance and share one list of categories
 const SINGLE_LIST_EVENTS = ['kfarsaba']
 
 // One list for all the runners, and after it the heats that have a category of their own (e.g. handcycles)
@@ -106,11 +106,11 @@ const getSingleList = (heats: IHeat[], distance: string): IHeatCategories[] => {
 }
 
 export const getHeatsCategories = ({ codeName, heats }: IEvent): IHeatCategories[] => {
-    const shownHeats = heats.filter(heat => !heat.amami)
-    const distance = shownHeats[0] && getDistance(shownHeats[0].description)
-    const isSingleList = SINGLE_LIST_EVENTS.includes(codeName) && distance && shownHeats.every(heat => getDistance(heat.description) === distance)
+    const withCategories = heats.filter(heat => !heat.amami && heat.sections?.length)
+    const distance = withCategories[0] && getDistance(withCategories[0].description)
+    const isSingleList = SINGLE_LIST_EVENTS.includes(codeName) && distance && withCategories.every(heat => getDistance(heat.description) === distance)
 
     return isSingleList
-        ? getSingleList(shownHeats, distance)
+        ? getSingleList(heats.filter(heat => !heat.amami && getDistance(heat.description) === distance), distance)
         : getSeparateHeats(heats).map(heat => ({ ...heat, title: `מקצה ${heat.title}` }))
 }

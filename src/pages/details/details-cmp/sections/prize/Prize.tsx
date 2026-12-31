@@ -1,8 +1,12 @@
 import React from "react";
+import { RichText } from "../../../../../components/RichText"
+import { getFilledHtml } from "../../../../../utils/html-text"
 import {IEvent} from "../../../../../models/Event";
 import {PrizeDetails} from "./components/prizeTable/PrizeDetails";
 
 export const Prize: React.FC<{ event: IEvent }> = ({ event }) => {
+    const prizesText = getFilledHtml(event.prizesText)
+
     return (
         <div className="resaluts-container">
             <h2 className="panel-title">פרסים</h2>
@@ -13,6 +17,9 @@ export const Prize: React.FC<{ event: IEvent }> = ({ event }) => {
                     <PrizeDetails prizes={heat.prizes}/>
                 </div>
             )}
+            {prizesText && <div className="prizes-text">
+                <RichText html={prizesText} />
+            </div>}
         </div >
     )
 }

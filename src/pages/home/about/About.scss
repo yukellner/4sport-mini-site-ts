@@ -20,3 +20,28 @@
         }
     }
 }
+
+.about__layout {
+    display: grid;
+    gap: 1.75rem;
+
+    @include desktop {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 3.5rem;
+    }
+}
+
+.about__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-muted);
+    box-shadow: var(--shadow);
+
+    @include desktop {
+        aspect-ratio: 1 / 1;
+    }
+}

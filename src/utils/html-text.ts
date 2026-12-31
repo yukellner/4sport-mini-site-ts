@@ -10,3 +10,7 @@ export const getParagraphs = (html: string | null | undefined): string[] => {
     const text = new DOMParser().parseFromString(withBreaks, 'text/html').body.textContent || ''
     return text.split('\n').map(line => line.replace(/\s+/g, ' ').trim()).filter(Boolean)
 }
+
+/** The html itself, or undefined when it has no visible text. */
+export const getFilledHtml = (html?: string | null): string | undefined =>
+    html && getParagraphs(html).length > 0 ? html : undefined
