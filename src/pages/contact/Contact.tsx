@@ -10,6 +10,8 @@ import {
 import { useEffect, useMemo, useState } from "react"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faCircleCheck, faCircleInfo, faLocationDot, faPhone, faXmark } from "@fortawesome/free-solid-svg-icons"
+import { faWaze } from "@fortawesome/free-brands-svg-icons"
+import { toHref } from "../../utils/link"
 import { HeaderTitle } from "../../components/HeaderTitle"
 import { IEvent } from "../../models/Event"
 import { createTheme, ThemeProvider } from '@mui/material/styles';
@@ -23,6 +25,7 @@ const cacheRtl = createCache({
 });
 
 export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event, pageHeader }) => {
+    const wazeUrl = toHref(event.wazeDirection)
     const [newForm, setNewForm] = useState(
         {
             fullName: '',
@@ -194,7 +197,13 @@ export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ eve
                             </li>}
                             {event.location && <li className="contact-box">
                                 <span className="contact-box__icon"><FontAwesomeIcon icon={faLocationDot} /></span>
-                                <span>{event.location}</span>
+                                {wazeUrl ?
+                                    <a className="contact-box__link" href={wazeUrl} target="_blank" rel="noreferrer"
+                                        aria-label={`${event.location}, ניווט עם Waze`}>
+                                        {event.location}
+                                        <FontAwesomeIcon icon={faWaze} />
+                                    </a> :
+                                    <span>{event.location}</span>}
                             </li>}
                             {event.organizerDetails && <li className="contact-box">
                                 <span className="contact-box__icon"><FontAwesomeIcon icon={faCircleInfo} /></span>
