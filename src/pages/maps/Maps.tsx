@@ -1,15 +1,15 @@
 import React, { useEffect } from "react"
-import { RichText } from "../../components/RichText"
+import { TrafficInfo } from "../../components/TrafficInfo"
 import { HeaderTitle } from "../../components/HeaderTitle"
 import { IEvent } from "../../models/Event"
-import { getParagraphs } from "../../utils/html-text"
+import { getFilledHtml } from "../../utils/html-text"
 import { getMapRoutes } from "../../utils/map-routes"
 export const Maps: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event, pageHeader }) => {
     useEffect(() => {
         pageHeader("מפות ומסלולים")
     }, [])
     const heats = getMapRoutes(event.heats)
-    const trafficText = event.trafficText && getParagraphs(event.trafficText).length > 0 ? event.trafficText : null
+    const trafficText = getFilledHtml(event.trafficText)
     const hasMaps = heats.some(heat => heat.mapUrl)
 
     return (
@@ -42,7 +42,7 @@ export const Maps: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event,
                 )}
                 {trafficText && <section className="card traffic">
                     <h2>הסדרי תנועה</h2>
-                    <RichText html={trafficText} />
+                    <TrafficInfo html={trafficText} />
                 </section>}
             </div>
         </div>

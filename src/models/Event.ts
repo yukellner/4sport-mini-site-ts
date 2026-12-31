@@ -23,6 +23,7 @@ export interface IEvent {
     memorialText?: string | null;
     memorialImage?: string | null;
     trafficText?: string | null;
+    prizesText?: string | null;
     mainVideo?: string | null;
     mainVideoMobile?: string | null;
     facebook?: string | null;

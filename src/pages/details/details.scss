@@ -35,6 +35,22 @@
         box-shadow: var(--shadow);
     }
 
+    .main-details-container__map {
+        display: block;
+        width: 100%;
+        height: 24rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background-color: var(--surface-muted);
+        box-shadow: var(--shadow);
+
+        @include desktop {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+        }
+    }
+
     // fills the height of the panel without affecting it, up to a limit on very long panels
     @include desktop {
         min-height: 20rem;

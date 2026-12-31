@@ -2,13 +2,18 @@ import { IEvent } from "../../../models/Event"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCalendarDays, faFileMedical, faFile, faAward, faVenusMars, faLocationDot, faStopwatch} from '@fortawesome/free-solid-svg-icons'
 import { useEffect, useState } from "react"
-import { getParagraphs } from "../../../utils/html-text"
+import { getHeatsCategories } from "../../../utils/heat-categories"
+import { getFilledHtml, getParagraphs } from "../../../utils/html-text"
 import { toHref } from "../../../utils/link"
 import { getPastResults } from "../../../utils/past-results"
 import { DetailsModal } from "./DetailsModal"
 
-export const DetailsContent: React.FC<{ event: IEvent,target: number }> = ({ event, target }) => {
-    const [activeSection, setActiveSection] = useState<string>('calendar')
+export const DetailsContent: React.FC<{
+    event: IEvent,
+    target: number,
+    activeSection: string,
+    setActiveSection: (section: string) => void
+}> = ({ event, target, activeSection, setActiveSection }) => {
     const [totalPrizes, setTotalPrizes] = useState<number>(0)
 
     useEffect(() => {
@@ -25,10 +30,10 @@ export const DetailsContent: React.FC<{ event: IEvent,target: number }> = ({ eve
 
     const sections = [
         { name: 'calendar', title: 'לוז', icon: faCalendarDays, isShown: true },
-        { name: 'prize', title: 'פרסים', icon: faAward, isShown: totalPrizes > 0 },
-        { name: 'category', title: 'קטגוריות', icon: faVenusMars, isShown: true },
+        { name: 'prize', title: 'פרסים', icon: faAward, isShown: totalPrizes > 0 || !!getFilledHtml(event.prizesText) },
+        { name: 'category', title: 'קטגוריות', icon: faVenusMars, isShown: getHeatsCategories(event).length > 0 },
         { name: 'results', title: 'תוצאות', icon: faStopwatch, isShown: isPast || getPastResults(event).length > 0 },
-        { name: 'location', title: 'הגעה', icon: faLocationDot, isShown: !!toHref(event.wazeDirection) },
+        { name: 'location', title: 'הגעה', icon: faLocationDot, isShown: !!toHref(event.wazeDirection) || !!getFilledHtml(event.trafficText) },
         { name: 'terms', title: 'תקנון', icon: faFile, isShown: !!event.termLinks?.length || getParagraphs(event.terms).length > 0 },
         { name: 'medical', title: 'הצהרת בריאות', icon: faFileMedical, isShown: !!event.medicalLinks?.length },
     ]
