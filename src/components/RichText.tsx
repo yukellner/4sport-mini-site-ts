@@ -1,4 +1,5 @@
 import React, { ReactNode } from "react"
+import { tidyText } from "../utils/tidy-text"
 
 /**
  * Shows an html field from the API in the site's own design. The fields are written in an editor and often pasted
@@ -16,9 +17,6 @@ type Block =
     | { type: 'text', text: string }
 
 const cleanText = (node: Node) => (node.textContent || '').replace(/\s+/g, ' ').trim()
-
-// Keeps a range such as 06:30-09:30 on one line, and a period or comma next to the word before it
-const tidyText = (text: string) => text.replace(/(\d)-(?=\d)/g, '$1\u2060-\u2060').replace(/\s+([.,])(?=\s|$)/g, '$1')
 
 const styleOf = (element: Element) => element.getAttribute('style') || ''
 
@@ -91,6 +89,21 @@ const hasBrokenBold = (element: Element) => Array.from(element.querySelectorAll(
 const renderLine = (element: Element) =>
     renderChildren(element, !everyText(element, isBold) && !hasBrokenBold(element))
 
+// A sentence can't end with one of these words, so a list item that does goes on in the next item
+const UNFINISHED = /(^|\s)(של|את|עם|על|אל|או|בין|אשר|כי)$/
+
+const renderItems = (items: Element[]) => {
+    const joined: Element[][] = []
+    items.forEach(item => {
+        const previous = joined[joined.length - 1]
+        if (previous && UNFINISHED.test(cleanText(previous[previous.length - 1]))) previous.push(item)
+        else joined.push([item])
+    })
+    return joined.map((parts, index) => <li key={index}>
+        {parts.map((part, partIndex) => <React.Fragment key={partIndex}>{partIndex > 0 && ' '}{renderLine(part)}</React.Fragment>)}
+    </li>)
+}
+
 // A field filled with plain text keeps its lines
 const toHtml = (text: string) => /<[a-z][^>]*>/i.test(text) ? text : text.split(/[\r\n]+/).map(line => `<p>${line}</p>`).join('')
 
@@ -108,9 +121,9 @@ export const RichText: React.FC<{ html: string }> = ({ html }) => {
                 items.push(next.element)
                 i++
             }
-            content.push(<ul key={i}>{items.map((item, index) => <li key={index}>{renderLine(item)}</li>)}</ul>)
+            content.push(<ul key={i}>{renderItems(items)}</ul>)
         } else if (block.type === 'list') {
-            const items = block.items.map((item, index) => <li key={index}>{renderLine(item)}</li>)
+            const items = renderItems(block.items)
             content.push(block.ordered ? <ol key={i}>{items}</ol> : <ul key={i}>{items}</ul>)
         } else if (block.type === 'table') {
             content.push(<div key={i} className="table-wrap"><table className="data-table"><tbody>

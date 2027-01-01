@@ -3,7 +3,8 @@ import { TrafficInfo } from "../../components/TrafficInfo"
 import { HeaderTitle } from "../../components/HeaderTitle"
 import { IEvent } from "../../models/Event"
 import { getFilledHtml } from "../../utils/html-text"
-import { getMapRoutes } from "../../utils/map-routes"
+import { RouteMap } from "./RouteMap"
+import { getMapRoutes, getRouteDescription } from "../../utils/map-routes"
 export const Maps: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event, pageHeader }) => {
     useEffect(() => {
         pageHeader("מפות ומסלולים")
@@ -24,18 +25,11 @@ export const Maps: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event,
                         <div className="route-header">
                             <h2>{heat.description}</h2>
                         </div>
-                        {heat.routeDescription && <p className="route-description">{heat.routeDescription}</p>}
+                        {getRouteDescription(heat) && <p className="route-description">{getRouteDescription(heat)}</p>}
 
                         {!heat.mapUrl ?
                             <p className="map-pending">המפה תפורסם בקרוב</p> : heat.mapIframe === 1 ?
-                            <div className="map-frame"><iframe
-                                className="alltrails"
-                                src={heat.mapUrl}
-                                width="100%"
-                                frameBorder="0"
-                                scrolling="no"
-                                title="AllTrails: Trail Guides and Maps for Hiking, Camping, and Running">
-                            </iframe></div> : <div><img width={"100%"} src={heat.mapUrl} alt={`מפת המסלול: ${heat.description}`} loading="lazy" />
+                            <RouteMap url={heat.mapUrl} name={heat.description} /> : <div><img width={"100%"} src={heat.mapUrl} alt={`מפת המסלול: ${heat.description}`} loading="lazy" />
                             </div>
                         }
                     </div>

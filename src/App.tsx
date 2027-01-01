@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import './App.css';
 import { Home } from './pages/home/Home';
 import { IEvent } from './models/Event';
@@ -20,9 +20,19 @@ import { MobileCtaBar } from "./components/mobile-cta-bar/MobileCtaBar";
 import TagManager from 'react-gtm-module'
 import { applyEventTheme } from "./utils/event-theme";
 import { getEventDateMs } from "./utils/event-date";
+import { EventLayout, getEventLayout } from "./utils/event-layout";
+
+// each is loaded only by events that use it
+const layouts = {
+    modern: lazy(() => import("./layouts/modern/ModernLayout")),
+    community: lazy(() => import("./layouts/community/CommunityLayout")),
+    sporty: lazy(() => import("./layouts/sporty/SportyLayout")),
+    magazine: lazy(() => import("./layouts/magazine/MagazineLayout")),
+}
 
 function App() {
     const [event, setEvent] = useState<IEvent | any>(null)
+    const [layout, setLayout] = useState<EventLayout>("classic")
     const [existPage, setExistPage] = useState<string>("Home")
     const {codeName} = useParams();
 
@@ -83,6 +93,7 @@ function App() {
             const response = await fetch(`https://www.4sport-live.com/miniSite/eventData/?codeName=${codeName}`);
             const responseJson = await response.json();
             applyEventTheme(responseJson)
+            setLayout(getEventLayout(responseJson))
             setEvent(responseJson)
             return responseJson;
         } catch (error) {
@@ -90,10 +101,18 @@ function App() {
         }
     }
 
-    if (!event) return <div className="lds-ripple">
+    const loader = <div className="lds-ripple">
         <div></div>
         <div></div>
     </div>
+
+    if (!event) return loader
+
+    const Layout = layout !== "classic" && layouts[layout]
+    if (Layout) return <Suspense fallback={loader}>
+        <Favicon url={event.logo}></Favicon>
+        <Layout event={event}/>
+    </Suspense>
 
 
     const DATE_IN_MS = getEventDateMs(event);

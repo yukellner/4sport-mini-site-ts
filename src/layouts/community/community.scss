@@ -1,0 +1,135 @@
+@import '../shared/pages';
+
+// everything is scoped to .community, so the other layouts are never affected
+.community {
+    @include pages-base;
+    // a light wash of the race's color, for a warm page in every color
+    --c-tint: rgba(var(--backgroundColorRgb), 0.09);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --radius-lg: 24px;
+
+    .l-title, .section-title, .l-arrival .panel-title { font-weight: 700; }
+    .btn { border-radius: 999px; }
+    .card { border: 0; box-shadow: none; background-color: var(--c-tint); }
+    .MuiOutlinedInput-root { background-color: #ffffff; }
+
+    .l-header__nav { gap: 0.25rem; }
+    .l-header__nav a {
+        padding: 0.375rem 0.875rem;
+        border-radius: 999px;
+        &:hover { background-color: var(--c-tint); }
+        &[aria-current] { background-color: var(--c-tint); color: var(--backgroundColorJson); font-weight: 700; }
+    }
+    .page-dialog { background-color: #ffffff; color: var(--fontColorDark); }
+    .l-menu a[aria-current] { color: var(--backgroundColorJson); }
+
+    // HERO: the words beside photos of the participants
+
+    .c-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+        gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+        padding: clamp(1.25rem, 2.5vw, 2rem) var(--side) var(--space);
+        background-color: var(--c-tint);
+    }
+
+    .c-hero__text {
+        h1 { font-size: clamp(2.75rem, 4.7vw, 4.25rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; span { display: block; color: var(--backgroundColorJson); } }
+    }
+
+    .c-hero__status { margin-bottom: 0.5rem; color: var(--backgroundColorJson); font-size: 1.125rem; font-weight: 700; }
+    .c-hero__facts { margin-block: 1rem 1.5rem; font-size: 1.1875rem; line-height: 1.5; strong, span { display: block; } }
+
+    .c-clock {
+        margin-top: 1.5rem;
+        padding: 1rem 1.5rem;
+        border-radius: var(--radius);
+        background-color: #ffffff;
+        .countdown { justify-content: space-between; }
+        .countdown__value { font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 700; }
+    }
+
+    .c-hero__photos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+        img { width: 100%; height: clamp(8rem, 15vw, 13rem); border-radius: var(--radius); object-fit: cover; }
+    }
+
+    .c-hero__media {
+        grid-column: 1 / -1;
+        position: relative;
+        isolation: isolate;
+        height: clamp(16rem, 27vw, 24rem);
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        background: var(--coverImage) center / cover;
+        &:only-child { height: clamp(20rem, 38vw, 34rem); }
+    }
+
+    .l-banner {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+        gap: clamp(1.5rem, 4vw, 3.5rem);
+        padding: 1.25rem var(--side);
+        background-color: var(--c-tint);
+        h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+    }
+
+    .l-banner__photo { height: clamp(7rem, 15vw, 12rem); border-radius: var(--radius-lg); background: var(--coverImage) center 35% / cover; }
+
+    // CONTENT
+
+    .l-about > img { border-radius: var(--radius-lg); }
+    .c-heats { background-color: var(--c-tint); }
+
+    .moments__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: clamp(12rem, 22vw, 18rem);
+        > :first-child { grid-row: auto; }
+    }
+
+    .l-heats li { border: 1px solid rgba(var(--backgroundColorRgb), 0.22); border-radius: var(--radius-lg); }
+    .l-heats__distance { color: var(--backgroundColorJson); font-weight: 800; }
+
+    .l-schedule ol { padding: 0.5rem clamp(1.25rem, 2.5vw, 2rem); border-radius: var(--radius-lg); background-color: var(--c-tint); }
+
+    .l-schedule li {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding-block: 0.75rem;
+        font-size: 1.125rem;
+        & + li { border-top: 1px solid rgba(var(--backgroundColorRgb), 0.22); }
+        strong { min-width: 5.5rem; color: var(--backgroundColorJson); font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1.2; }
+    }
+
+    // a side list with the chosen part beside it
+    .l-details { display: grid; grid-template-columns: 14rem minmax(0, 1fr); align-items: start; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); }
+
+    .l-tabs {
+        display: grid;
+        gap: 0.5rem;
+
+        button { padding: 0.75rem 1.25rem; border-radius: 999px; background-color: var(--c-tint); font-size: 1.0625rem; text-align: start; }
+        button:hover { color: var(--backgroundColorJson); }
+        button[aria-pressed="true"] { background-color: var(--backgroundColorJson); color: var(--fontColorJson); }
+    }
+
+    .l-arrival { background-color: var(--c-tint); .location-container__map { border-radius: var(--radius-lg); } }
+
+    @include until-desktop { .c-hero { grid-template-columns: minmax(0, 1fr); } }
+
+    @include mobile {
+        .c-hero__photos { gap: 0.5rem; }
+        .c-hero__media { height: 46vh; }
+        .moments__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 14rem 8rem; }
+        .l-banner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+        .l-schedule li { gap: 1rem; font-size: 1rem; strong { min-width: 4.5rem; } }
+        .l-details { grid-template-columns: minmax(0, 1fr); }
+        .l-tabs { display: flex; flex-wrap: wrap; button { flex: 1 0 30%; padding: 0.625rem 0.5rem; font-size: 1rem; text-align: center; } }
+    }
+}
