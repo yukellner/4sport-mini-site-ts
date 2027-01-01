@@ -4,6 +4,10 @@
     gap: 1.5rem;
 }
 
+.traffic .traffic-files {
+    justify-content: flex-start;
+}
+
 .traffic > h2 {
     margin-bottom: 0.875rem;
     font-size: 1.375rem;
@@ -64,4 +68,57 @@
             }
         }
     }
+}
+
+// The map waits for a click, and a runner's route draws itself while it loads
+
+.map-container .route-map {
+    position: relative;
+
+    // no reason to hold the map's full height before there is a map
+    &.is-idle { height: 17rem; }
+}
+
+.route-map__cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 1rem;
+    // the tint sits on a solid color, to hide the map's own loading screen
+    background: linear-gradient(rgba(var(--backgroundColorRgb), 0.1), rgba(var(--backgroundColorRgb), 0.1)) #ffffff;
+    color: var(--fontColorDark);
+    transition: opacity 0.6s, visibility 0.6s;
+
+    .is-ready & { visibility: hidden; opacity: 0; }
+    p { font-size: 1.125rem; font-weight: 600; }
+}
+
+.route-map__route {
+    width: min(15rem, 70%);
+    overflow: visible;
+
+    path {
+        fill: none;
+        stroke: rgba(var(--backgroundColorRgb), 0.28);
+        stroke-width: 6;
+        stroke-linecap: round;
+    }
+
+    circle { fill: #ffffff; stroke: var(--backgroundColorJson); stroke-width: 4; }
+    .route-map__progress { visibility: hidden; stroke: var(--backgroundColorJson); stroke-dasharray: 100 200; }
+    .is-loading & .route-map__progress { visibility: visible; animation: route-run 1.8s ease-in-out infinite; }
+}
+
+@keyframes route-run {
+    0% { stroke-dashoffset: 100; }
+    60%, 75% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -101; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-loading .route-map__route .route-map__progress { animation: none; }
 }

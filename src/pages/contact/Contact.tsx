@@ -9,9 +9,10 @@ import {
 } from "@mui/material"
 import { useEffect, useMemo, useState } from "react"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faCircleCheck, faCircleInfo, faLocationDot, faPhone, faXmark } from "@fortawesome/free-solid-svg-icons"
+import { faCircleCheck, faCircleInfo, faEnvelope, faLocationDot, faPhone, faXmark } from "@fortawesome/free-solid-svg-icons"
 import { faWaze } from "@fortawesome/free-brands-svg-icons"
 import { toHref } from "../../utils/link"
+import { getContactDetails } from "../../utils/contact-details"
 import { HeaderTitle } from "../../components/HeaderTitle"
 import { IEvent } from "../../models/Event"
 import { createTheme, ThemeProvider } from '@mui/material/styles';
@@ -26,6 +27,7 @@ const cacheRtl = createCache({
 
 export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ event, pageHeader }) => {
     const wazeUrl = toHref(event.wazeDirection)
+    const { phone, dial, emails } = getContactDetails(event.contactPhone)
     const [newForm, setNewForm] = useState(
         {
             fullName: '',
@@ -190,11 +192,14 @@ export const Contact: React.FC<{ event: IEvent, pageHeader: Function }> = ({ eve
                     <aside className="contact-aside">
                         {event.contactImage && <img className="contact-img" src={event.contactImage} alt="" />}
                         <ul className="contact-boxes-container">
-                            {/* the api sends the text "None" when there is no phone */}
-                            {event.contactPhone && event.contactPhone !== 'None' && <li className="contact-box">
+                            {phone && <li className="contact-box">
                                 <span className="contact-box__icon"><FontAwesomeIcon icon={faPhone} /></span>
-                                <a href={`tel:${event.contactPhone}`} dir="ltr">{event.contactPhone}</a>
+                                <a href={`tel:${dial}`} dir="ltr">{phone}</a>
                             </li>}
+                            {emails.map(email => <li className="contact-box" key={email}>
+                                <span className="contact-box__icon"><FontAwesomeIcon icon={faEnvelope} /></span>
+                                <a className="contact-box__email" href={`mailto:${email}`} dir="ltr">{email}</a>
+                            </li>)}
                             {event.location && <li className="contact-box">
                                 <span className="contact-box__icon"><FontAwesomeIcon icon={faLocationDot} /></span>
                                 {wazeUrl ?

@@ -1,12 +1,15 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronLeft, faChevronRight, faXmark } from "@fortawesome/free-solid-svg-icons";
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { IGallery } from '../../../models/Gallery'
+import { useSharpPhotos } from './useSharpPhotos'
 
 const WSPGallery: React.FC<{ galleryImages: IGallery }> = ({ galleryImages }) => {
   const [slideNumber, setSlideNumber] = useState(0)
   const [openModal, setOpenModal] = useState(false)
   const imagesCount = galleryImages.gallery.length
+  const gridRef = useRef<HTMLDivElement>(null)
+  const getPhotoUrl = useSharpPhotos(gridRef, galleryImages.gallery)
 
   const handleOpenModal = (index: number) => {
     setSlideNumber(index)
@@ -75,7 +78,7 @@ const WSPGallery: React.FC<{ galleryImages: IGallery }> = ({ galleryImages }) =>
             </div>
         }
 
-        <div className='galleryWrap'>
+        <div className='galleryWrap' ref={gridRef}>
           {
               galleryImages && galleryImages.gallery.map((slide, index: number) => {
                 return (
@@ -85,7 +88,7 @@ const WSPGallery: React.FC<{ galleryImages: IGallery }> = ({ galleryImages }) =>
                         key={index}
                         onClick={() => handleOpenModal(index)}
                     >
-                      <img src={slide.thumbnail} alt='' loading="lazy" />
+                      <img src={getPhotoUrl(slide)} alt='' loading="lazy" />
                     </button>
                 )
               })

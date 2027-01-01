@@ -1,0 +1,172 @@
+@import '../shared/pages';
+
+// everything is scoped to .sporty, so the other layouts are never affected
+.sporty {
+    @include pages-base;
+    --s-dark: #0b1220;
+    --radius: 6px;
+    --radius-sm: 4px;
+    --radius-lg: 8px;
+
+    .l-title, .section-title, .l-arrival .panel-title { font-weight: 900; }
+    .btn { border-radius: var(--radius); font-weight: 700; }
+
+    // HEADER: dark, one piece with the photo under it
+
+    .l-header { background-color: var(--s-dark); color: #ffffff; }
+    .l-header__nav { align-self: stretch; align-items: stretch; }
+    .l-header__nav a {
+        display: flex;
+        align-items: center;
+        border-block: 4px solid transparent;
+        &:hover { border-bottom-color: rgba(255, 255, 255, 0.4); }
+        &[aria-current] { border-bottom-color: var(--backgroundColorJson); font-weight: 700; }
+    }
+    .l-header__cta .status-note { color: inherit; }
+    .page-dialog { background-color: var(--s-dark); color: #ffffff; }
+
+    // HERO
+
+    .s-hero {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        min-height: clamp(28rem, calc(100vh - 11.5rem), 50rem);
+        padding: var(--space) var(--side) clamp(2rem, 4vw, 3.5rem);
+        color: #ffffff;
+
+        h1 { font-size: clamp(3.25rem, 8vw, 7rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.035em; text-wrap: balance; }
+        .btn-outline { border-color: #ffffff; background: none; color: #ffffff; &:hover { background-color: #ffffff; color: var(--s-dark); } }
+    }
+
+    .s-hero__media {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        background: var(--coverImage) center / cover;
+        // dark only behind the text
+        &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 18, 32, 0.85), rgba(11, 18, 32, 0.1) 75%); }
+    }
+
+    .s-hero__status {
+        margin-bottom: 1rem;
+        padding: 0.25rem 0.875rem;
+        border-radius: var(--radius-sm);
+        background-color: var(--backgroundColorJson);
+        color: var(--fontColorJson);
+        font-weight: 700;
+    }
+
+    .s-hero__facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        margin-block: 1.25rem 1.5rem;
+        font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+        line-height: 1.4;
+    }
+
+    .s-clock {
+        @include desktop { display: flex; }
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 2rem;
+        padding: 1rem var(--side);
+        background-color: var(--backgroundColorJson);
+        color: var(--fontColorJson);
+        > strong { font-size: clamp(1.25rem, 2.4vw, 1.875rem); font-weight: 800; }
+    }
+
+    .l-banner {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: flex-end;
+        min-height: clamp(10rem, 22vw, 17rem);
+        padding: 2rem var(--side);
+        border-bottom: 6px solid var(--backgroundColorJson);
+        color: #ffffff;
+        h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+    }
+
+    .l-banner__photo {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(to top, rgba(11, 18, 32, 0.85), rgba(11, 18, 32, 0.25)), var(--coverImage) center 35% / cover;
+    }
+
+    // CONTENT
+
+    .l-about > img { border-radius: var(--radius-lg); }
+
+    .s-heats {
+        background: var(--s-dark) center / cover;
+        background-image: linear-gradient(rgba(11, 18, 32, 0.78), rgba(11, 18, 32, 0.78)), var(--photo, none);
+        color: #ffffff;
+    }
+
+    .l-heats li { border-top: 6px solid var(--backgroundColorJson); border-radius: var(--radius); box-shadow: 0 4px 20px rgba(11, 18, 32, 0.12); }
+
+    // photos in one row that leans forward. Its outer edges stay straight, on the page's lines
+    .moments__grid {
+        --lean: 3.5rem;
+        display: flex;
+        gap: 0;
+        height: clamp(13rem, 24vw, 21rem);
+
+        > * { flex: 1; min-width: 0; height: 100%; border-radius: 0; clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
+        > * + * { margin-inline-start: calc(0.5rem - var(--lean)); }
+        > :first-child { clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
+        > :last-child { clip-path: polygon(0 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
+    }
+
+    .memorial { background-color: var(--s-dark); }
+
+    .l-schedule {
+        background-color: var(--s-dark);
+        color: #ffffff;
+
+        ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap); }
+        li { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 1rem; border-top: 4px solid var(--backgroundColorJson); line-height: 1.4; }
+        strong { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+    }
+
+    .l-tabs {
+        display: flex;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid var(--border);
+
+        button {
+            margin-bottom: -2px;
+            margin-inline-end: 2.25rem;
+            padding: 0.75rem 0;
+            border-bottom: 4px solid transparent;
+            font-size: 1.25rem;
+            &:hover { color: var(--backgroundColorJson); }
+            &[aria-pressed="true"] { border-color: var(--backgroundColorJson); font-weight: 800; }
+        }
+    }
+
+    .l-arrival { background-color: var(--surface-muted); }
+
+    @include mobile {
+        .s-hero { min-height: calc(100vh - 12rem); h1 { font-size: 3rem; span { display: block; } } }
+
+        .moments__grid { display: grid; height: auto; gap: 0.5rem; > *, > :first-child, > :last-child { margin: 0; clip-path: none; } }
+
+        .l-schedule {
+            ol { grid-auto-flow: row; gap: 0; }
+            li { flex-direction: row; align-items: center; gap: 1rem; padding-block: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.25); }
+            strong { min-width: 5.5rem; font-size: 1.875rem; }
+        }
+
+        .l-tabs { flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; border: 0; }
+        .l-tabs button { flex: 1 0 30%; margin: 0; padding: 0.625rem 0.25rem; border: 0; border-radius: var(--radius); background-color: var(--surface-muted); font-size: 1rem; }
+        .l-tabs button[aria-pressed="true"] { background-color: var(--backgroundColorJson); color: var(--fontColorJson); }
+    }
+}

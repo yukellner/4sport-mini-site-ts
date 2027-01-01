@@ -1,0 +1,248 @@
+@import '../../styles/setup/mixins';
+
+// What the layouts with separate pages have in common. Included inside each layout's own class
+@mixin pages-base {
+    // one line on each side that everything starts and ends on
+    --side: max(clamp(1rem, 4vw, 3rem), calc((100vw - 78rem) / 2));
+    --space: clamp(2rem, 4.5vw, 4rem);
+    --gap: clamp(1rem, 2vw, 1.5rem);
+    background-color: #ffffff;
+    overflow-x: clip;
+
+    .container { width: auto; max-width: none; margin-inline: 0; padding-inline: var(--side); }
+
+    .l-section { padding: var(--space) var(--side); }
+    // pages reused here bring their own frame, which the section replaces
+    .l-section .min-height { min-height: 0; }
+    .l-section .page-hero { display: none; }
+    .l-section .container { padding: 0; }
+
+    .l-title, .section-title, .l-arrival .panel-title {
+        margin-bottom: clamp(1rem, 2vw, 1.75rem);
+        font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-align: start;
+        &::after { display: none; }
+    }
+
+    // HEADER
+
+    .l-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        height: 5.75rem;
+        padding-inline: var(--side);
+        background-color: #ffffff;
+    }
+
+    .l-header__logo {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        margin-inline-end: auto;
+        font-weight: 700;
+        white-space: nowrap;
+        img { width: auto; max-width: 8rem; height: 5rem; object-fit: contain; border-radius: 0.875rem; }
+    }
+
+    .l-header__nav { display: flex; align-items: center; gap: 1.75rem; a { white-space: nowrap; font-weight: 500; } }
+
+    .l-header__menu {
+        display: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-inline-end: -0.75rem;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-size: 1.375rem;
+        cursor: pointer;
+    }
+
+    .page-dialog {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        padding: 0;
+        border: 0;
+        animation: fade-in 0.2s ease-out;
+    }
+
+    .page-dialog__inner { padding: 4.5rem var(--side) 2rem; }
+
+    .page-dialog__close {
+        position: absolute;
+        top: 0.625rem;
+        left: 0.5rem;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    .l-menu a {
+        display: block;
+        padding-block: 0.875rem;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    // HOME PARTS
+
+    .l-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .l-clock {
+        .countdown { flex-wrap: nowrap; gap: clamp(1rem, 2.5vw, 2.25rem); }
+        .countdown__item { min-width: 0; padding: 0; border: 0; background: none; backdrop-filter: none; }
+        .countdown__value { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; }
+        .countdown__label { margin-top: 0.125rem; opacity: 1; }
+    }
+
+    .l-about {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        align-items: center;
+        gap: 1.5rem clamp(2rem, 5vw, 4.5rem);
+
+        &:not(:has(> img)) { grid-template-columns: minmax(0, 52rem); }
+        > img { width: 100%; aspect-ratio: 5 / 4; max-height: 30rem; object-fit: cover; }
+        .rich-text > p:first-child { margin-bottom: 1rem; font-size: clamp(1.125rem, 1.7vw, 1.375rem); font-weight: 600; line-height: 1.5; }
+    }
+
+    // HEATS: the rows are always full, whatever the number of cards
+
+    .l-heats {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: var(--gap);
+
+        li { grid-column: span 2; display: flex; flex-direction: column; padding: clamp(1.25rem, 2vw, 1.75rem); background-color: #ffffff; color: var(--fontColorDark); }
+        // two, four, and the second row of five
+        li:first-child:nth-last-child(2), li:first-child:nth-last-child(2) ~ li,
+        li:first-child:nth-last-child(4), li:first-child:nth-last-child(4) ~ li,
+        li:nth-child(4):nth-last-child(2), li:nth-child(5):last-child { grid-column: span 3; }
+
+        h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+        p { display: flex; flex-wrap: wrap; margin-top: 0.375rem; color: var(--text-muted); }
+        p span + span { margin-inline-start: 0.625rem; padding-inline-start: 0.625rem; border-inline-start: 1px solid var(--border); }
+        dl { margin-top: 1rem; }
+        dl > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.5rem; border-top: 1px solid var(--border); line-height: 1.35; }
+        dt span { display: block; color: var(--text-muted); font-size: 0.875rem; }
+        dd { font-size: 1.375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .btn { margin-top: auto; }
+        p:nth-last-child(2), dl:nth-last-child(2) { margin-bottom: 1.25rem; }
+    }
+
+    .l-heats__distance {
+        display: block;
+        font-size: clamp(3.5rem, 6vw, 5rem);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        small { margin-inline-start: 0.375rem; font-size: 0.3em; font-weight: 700; letter-spacing: 0; }
+    }
+
+    .l-notes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.25rem;
+        margin-top: 2rem;
+        .text-notes { flex-basis: 100%; max-width: 60rem; }
+    }
+
+    .l-prices {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        th { width: 37%; font-weight: 600; }
+        th, td { padding-block: 0.75rem; border-block: 1px solid var(--border); text-align: start; }
+        td { font-weight: 700; font-variant-numeric: tabular-nums; }
+        td span { margin-inline-end: 0.375rem; color: var(--text-muted); font-size: 0.875rem; font-weight: 400; }
+    }
+
+    // DETAILS
+
+    .l-tabs button { border: 0; background: none; color: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+
+    .l-panel {
+        min-width: 0;
+        .panel-title { display: none; }
+        .panel-subtitle { text-align: start; }
+        .panel-actions { justify-content: flex-start; }
+        .past-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 0.5rem; }
+    }
+
+    .l-schedule strong { font-variant-numeric: tabular-nums; }
+
+    // MAPS AND ARRIVAL
+
+    .l-maps .maps-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+        gap: var(--gap);
+        > :only-of-type, > .traffic { grid-column: 1 / -1; }
+        .map-frame { --map-height: 34rem; }
+    }
+
+    .l-arrival .location-container {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        grid-template-rows: auto auto 1fr;
+        column-gap: clamp(1.5rem, 4vw, 3.5rem);
+        text-align: start;
+
+        > * { grid-column: 1; }
+        .location-container__place, .location-container__actions { justify-content: flex-start; align-content: flex-start; }
+        .location-container__map { display: block; grid-column: 2; grid-row: 1 / 4; height: 22rem; margin: 0; border: 0; }
+        .location-container__traffic { grid-column: 1 / -1; > h3 { text-align: start; } .traffic-files { justify-content: flex-start; } }
+    }
+
+    // GALLERY: the photos of each row stretch to fill it, so both edges stay straight
+
+    .galleryWrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        .single { flex: 1 0 30%; width: auto; height: clamp(10rem, 20vw, 18rem); aspect-ratio: auto; }
+    }
+
+    .gallery-links { justify-content: flex-start; }
+    .moments__more { margin-top: 1.25rem; text-align: start; }
+    .sponsers-container { justify-content: flex-start; }
+
+    // SMALLER SCREENS
+
+    @include until-desktop {
+        .l-header { height: 4.75rem; img { height: 4rem; } }
+        .l-header__nav, .l-header__cta { display: none; }
+        .l-header__menu { display: block; }
+        // the bar pinned to the bottom of the screen already shows the countdown
+        .l-clock { display: none; }
+
+        .l-heats li:nth-child(n) { grid-column: span 3; }
+        .l-heats li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+
+    @include mobile {
+        .l-actions { width: 100%; .btn { flex: 1; padding-inline: 0.5rem; white-space: nowrap; } }
+        .l-about, .l-about:not(:has(> img)) { grid-template-columns: minmax(0, 1fr); }
+        .l-heats li:nth-child(n) { grid-column: 1 / -1; }
+        .l-prices { th { width: 31%; } th, td { padding-inline-end: 0.5rem; font-size: 0.9375rem; vertical-align: top; } td span { display: block; } }
+        .l-arrival .location-container { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+        .l-arrival .location-container .location-container__map { grid-column: 1; grid-row: auto; height: 18rem; margin-top: 1.25rem; }
+        .galleryWrap .single { flex-basis: 45%; height: 8.5rem; }
+        .site-footer__row { align-items: flex-start; justify-content: flex-start; text-align: start; }
+    }
+}

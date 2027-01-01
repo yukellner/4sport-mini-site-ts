@@ -3,11 +3,14 @@ import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 import { IEvent } from "../../../models/Event"
 import { isExpired } from "../../../components/StatusBtn"
 import React from "react"
+import { TextNotes } from "../../../components/TextNotes"
 import { getPricePeriods } from "../../../utils/price-periods"
+import { getHeatsByStartTime } from "../../../utils/visible-heats"
 
 export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
     const pricePeriods = getPricePeriods(event)
     const isPast = isExpired(event)
+    const startingHeats = getHeatsByStartTime(event)
 
     return (
         <div className="container container--narrow section--tight enrollment-table">
@@ -39,7 +42,7 @@ export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
                 </div>
             </div>}
 
-            <div className="card">
+            {startingHeats.length > 0 && <div className="card">
                 <h2 className="card-title">זמני זינוק</h2>
                 <div className="table-wrap">
                     <table className="data-table bottom-table">
@@ -52,7 +55,7 @@ export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
                         </tr>
                         </thead>
                         <tbody>
-                        {event.heats.map((heat, index) =>
+                        {startingHeats.map((heat, index) =>
                             <tr key={index}>
                                 <td>{heat.description}</td>
                                 <td>{heat.amami ? `עממי` : `תחרותי`}</td>
@@ -62,7 +65,7 @@ export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </div>}
 
             <div className="enrollment-actions">
                 {(event.status === 'registration' && !isPast) ?
@@ -80,8 +83,8 @@ export const EnrollmentTable: React.FC<{ event: IEvent }> = ({ event }) => {
                     לא תתאפשר הרשמה במקום ביום האירוע
                 </p>
             }
-            {event.enrollmentInclude && <div className="card enrollmentInclude">
-                {event.enrollmentInclude}
+            {event.enrollmentInclude?.trim() && <div className="card">
+                <TextNotes text={event.enrollmentInclude} />
             </div>}
         </div>
     )

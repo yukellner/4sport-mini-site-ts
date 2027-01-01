@@ -1,8 +1,9 @@
+import { getVisibleHeats } from "../../../utils/visible-heats"
 import { IEvent } from "../../../models/Event"
 import {HeatBox} from "./components/HeatBox"
 
 export const Heats:React.FC<{event: IEvent}> = ({event}) => {
-    const heats = event.heats.filter(heat => heat.visibleOnMinisite !== 0)
+    const heats = getVisibleHeats(event)
     if (heats.length === 0) return null
 
     return (

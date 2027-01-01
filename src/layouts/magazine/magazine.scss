@@ -1,0 +1,263 @@
+@import '../shared/pages';
+
+// everything is scoped to .magazine, so the other layouts are never affected
+.magazine {
+    @include pages-base;
+    --z-ink: #16181d;
+    --z-line: rgba(22, 24, 29, 0.18);
+    --radius: 0px;
+    --radius-sm: 0px;
+    --radius-lg: 0px;
+    --border: var(--z-line);
+    --fontColorDark: var(--z-ink);
+    color: var(--z-ink);
+
+    .btn, .MuiOutlinedInput-root, .callout { border-radius: 0; box-shadow: none; }
+    .card { padding-inline: 0; border: 0; background: none; box-shadow: none; }
+
+    // every part of an issue opens with a strong line and its name
+    .l-title, .section-title, .l-arrival .panel-title {
+        padding-top: 0.875rem;
+        border-top: 3px solid var(--z-ink);
+        font-size: clamp(1.75rem, 3.2vw, 2.625rem);
+        font-weight: 700;
+    }
+
+    .l-section { padding-block: clamp(1.25rem, 2.5vw, 2.25rem); }
+
+    // HEADER: a masthead, and under it a line of sections that stays while scrolling
+
+    .l-header { border-bottom: 1px solid var(--z-line); }
+    .l-header__logo span { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    .page-dialog { background-color: #ffffff; color: var(--z-ink); }
+    .l-menu a[aria-current] { color: var(--backgroundColorJson); }
+
+    @include desktop {
+        .l-header {
+            --masthead: 6rem;
+            top: calc(-1 * var(--masthead));
+            display: grid;
+            grid-template: var(--masthead) 3rem / 1fr auto;
+            gap: 0;
+            height: auto;
+        }
+
+        .l-header__nav {
+            grid-area: 2 / 1 / 3 / -1;
+            align-self: stretch;
+            align-items: stretch;
+            gap: 2.25rem;
+            border-top: 1px solid var(--z-line);
+
+            a {
+                display: flex;
+                align-items: center;
+                border-block: 3px solid transparent;
+                &:hover { color: var(--backgroundColorJson); }
+                &[aria-current] { border-top-color: var(--backgroundColorJson); font-weight: 700; }
+            }
+        }
+
+        .l-header__cta { grid-area: 1 / 2; }
+    }
+
+    // COVER: the headline sits on a white block that cuts into the photo
+
+    .z-cover { padding: 1.25rem var(--side) 0; }
+
+    .z-cover__media {
+        position: relative;
+        isolation: isolate;
+        height: clamp(20rem, calc(100vh - 19.5rem), 42rem);
+        overflow: hidden;
+        background: var(--coverImage) center / cover;
+    }
+
+    .z-headline {
+        position: relative;
+        width: fit-content;
+        max-width: 85%;
+        margin-top: clamp(-5.5rem, -6vw, -3rem);
+        padding-top: 1.25rem;
+        padding-inline-end: clamp(1.5rem, 3vw, 2.5rem);
+        background-color: #ffffff;
+        // covers the hair of photo that rounding can leave at the edge
+        box-shadow: 2px 0 0 #ffffff;
+
+        p { margin-bottom: 0.25rem; color: var(--backgroundColorJson); font-weight: 700; }
+        h1 { font-size: clamp(2.75rem, 7vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+    }
+
+    .z-facts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+        margin-top: 1.25rem;
+        padding-block: 1rem;
+        border-block: 1px solid var(--z-line);
+
+        > p { font-size: 1.125rem; line-height: 1.45; strong, span { display: block; } }
+        .countdown__value { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; }
+    }
+
+    .l-banner {
+        padding: 1.25rem var(--side) 0;
+        display: flex;
+        flex-direction: column-reverse;
+
+        h1 {
+            position: relative;
+            width: fit-content;
+            margin-top: clamp(-3.25rem, -3.5vw, -2rem);
+            padding-top: 0.875rem;
+            padding-inline-end: clamp(1.25rem, 3vw, 2.5rem);
+            background-color: #ffffff;
+            box-shadow: 2px 0 0 #ffffff;
+            font-size: clamp(2.25rem, 5.4vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+        }
+    }
+
+    .l-banner__photo { height: clamp(8rem, 18vw, 15rem); background: var(--coverImage) center 35% / cover; }
+
+    // ABOUT: an article in columns, beside a tall photo
+
+    .l-about {
+        align-items: start;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        padding-top: clamp(1.75rem, 3.5vw, 3rem);
+
+        > img { height: 100%; max-height: 36rem; aspect-ratio: auto; }
+        .rich-text { columns: 2; column-gap: clamp(1.5rem, 3vw, 2.5rem); }
+        .rich-text > p { break-inside: avoid; }
+        .rich-text > p:first-child { column-span: all; margin-bottom: 1.25rem; font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 500; line-height: 1.45; }
+    }
+
+    // HEATS: a list, like a table of contents
+
+    .l-heats {
+        display: block;
+
+        li, li:nth-child(n) {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 11rem;
+            align-items: center;
+            gap: 0.5rem 2rem;
+            padding: 1rem 0;
+            background: none;
+            & + li { border-top: 1px solid var(--z-line); }
+        }
+
+        h3 { display: flex; align-items: baseline; gap: 1.25rem; font-size: 1.5rem; }
+        p, .btn { margin: 0; }
+        p:nth-last-child(2), dl:nth-last-child(2) { margin-bottom: 0; }
+        .btn { grid-column: 3; padding-inline: 1rem; }
+
+        // with prices, the facts move under the name
+        li:has(dl) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 11rem;
+            h3 { align-self: end; }
+            p { grid-row: 2; align-self: start; }
+            dl { grid-area: 1 / 2 / 3 / 3; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; margin: 0; }
+            dl > div { display: block; padding: 0; border: 0; }
+            dt { font-size: 0.9375rem; }
+            .btn { grid-row: 1 / 3; }
+        }
+    }
+
+    // one width for the numbers, so the names start on the same line
+    .l-heats__distance { min-width: 2.35em; color: var(--backgroundColorJson); font-size: clamp(2.75rem, 4.6vw, 4rem); font-weight: 800; }
+
+    // PHOTOS: one wide, then four
+
+    .moments { padding-block: clamp(1.25rem, 2.5vw, 2.25rem) var(--space); }
+
+    .moments__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: clamp(14rem, 36vw, 30rem) clamp(8rem, 14vw, 12rem);
+        gap: 0.5rem;
+        > :first-child { grid-column: 1 / -1; grid-row: auto; }
+    }
+
+    .memorial { background-color: var(--z-ink); .section-title { border: 0; } }
+
+    // the title brings its own line
+    .sponsers-main-container { border-top: 0; }
+
+    // DETAILS
+
+    .l-schedule {
+        ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+        li { display: flex; flex-direction: column; gap: 0.25rem; padding-inline: 1.25rem; line-height: 1.4; }
+        li:first-child { padding-inline-start: 0; }
+        li + li { border-inline-start: 1px solid var(--z-line); }
+        strong { font-size: clamp(1.75rem, 3.2vw, 2.625rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+    }
+
+    .l-details { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; align-items: start; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); }
+
+    // a contents column at the far side of the page
+    .l-tabs {
+        order: 1;
+        display: grid;
+        border-top: 3px solid var(--z-ink);
+
+        button { padding: 0.75rem 0; border-bottom: 1px solid var(--z-line); font-size: 1.0625rem; text-align: start; }
+        button:hover { color: var(--backgroundColorJson); }
+        button[aria-pressed="true"] { color: var(--backgroundColorJson); font-weight: 700; }
+    }
+
+    // GALLERY: every photo keeps its own shape
+
+    .galleryWrap {
+        display: block;
+        columns: 3;
+        column-gap: 0.75rem;
+        .single { height: auto; margin-bottom: 0.75rem; break-inside: avoid; img { height: auto; } }
+    }
+
+    .contact-box { border: 0; border-bottom: 1px solid var(--z-line); padding-inline: 0; box-shadow: none; }
+
+    @include until-desktop {
+        .z-cover__media { height: clamp(18rem, 50vh, 32rem); }
+        .l-heats li, .l-heats li:nth-child(n), .l-heats li:has(dl) { grid-template-columns: minmax(0, 1fr) 10rem; }
+        .l-heats li p { grid-area: 2 / 1; }
+        .l-heats .btn { grid-area: 1 / 2 / 3 / 3; }
+        .l-heats li:has(dl) dl { grid-area: 3 / 1 / 4 / -1; }
+    }
+
+    @include mobile {
+        .l-header__logo span { font-size: 1.125rem; }
+        .z-cover { padding: 0 var(--side); }
+        .z-cover__media { height: 50vh; margin-inline: calc(-1 * var(--side)); }
+        .z-headline { max-width: 92%; margin-inline-start: calc(-1 * var(--side)); padding-inline-start: var(--side); h1 span { display: block; } }
+        .z-facts > p { width: 100%; }
+
+        .map-container .map-frame { margin-inline: 0; }
+        .l-banner { padding-top: 0; }
+        .l-banner__photo { margin-inline: calc(-1 * var(--side)); }
+        .l-banner h1 { margin-inline-start: calc(-1 * var(--side)); padding-inline-start: var(--side); }
+
+        .l-about { grid-template-columns: minmax(0, 1fr); .rich-text { columns: 1; } > img { height: auto; aspect-ratio: 5 / 4; } }
+
+        .l-heats li, .l-heats li:nth-child(n), .l-heats li:has(dl) { grid-template-columns: minmax(0, 1fr); }
+        .l-heats .btn, .l-heats li:has(dl) .btn { grid-area: auto; margin-top: 0.5rem; }
+
+        .moments__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 14rem 7.5rem 7.5rem; }
+
+        .l-schedule {
+            ol { grid-auto-flow: row; }
+            li, li:first-child { flex-direction: row; align-items: center; gap: 1rem; padding: 0.625rem 0; }
+            li + li { border-inline-start: 0; border-top: 1px solid var(--z-line); }
+            strong { min-width: 5rem; font-size: 1.625rem; }
+        }
+
+        .l-details { grid-template-columns: minmax(0, 1fr); }
+        .l-tabs { order: 0; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+        .galleryWrap { columns: 2; column-gap: 0.5rem; .single { height: auto; margin-bottom: 0.5rem; } }
+    }
+}

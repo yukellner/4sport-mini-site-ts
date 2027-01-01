@@ -3,9 +3,10 @@ import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCalendarDays } from "@fortawesome/free-solid-svg-icons";
 import { formatEventDate } from "../../../../utils/event-date";
+import { getHeatsByStartTime } from "../../../../utils/visible-heats";
 
 export const Calendar: React.FC<{ event: IEvent }> = ({ event }) => {
-    const heats = [...event.heats].sort((a, b) => (a.startHeat || '').localeCompare(b.startHeat || ''))
+    const heats = getHeatsByStartTime(event)
 
     const rows = [
         { label: 'הגעה והתכנסות', value: event.gatheringTime },

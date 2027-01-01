@@ -7,6 +7,8 @@ import { ILink } from "./MSLink";
 export interface IEvent {
     eventId: number;
     codeName: string;
+    /** The structure of the site: "modern", "community", "sporty" or "magazine", anything else is the classic one */
+    layout?: string | null;
     pastResults?: IPastResult[] | null;
     description: string;
     shortName: string;
