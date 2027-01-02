@@ -21,6 +21,7 @@ import TagManager from 'react-gtm-module'
 import { applyEventTheme } from "./utils/event-theme";
 import { getEventDateMs } from "./utils/event-date";
 import { EventLayout, getEventLayout } from "./utils/event-layout";
+import { getPageEvent } from "./utils/page-event";
 
 // each is loaded only by events that use it
 const layouts = {
@@ -30,9 +31,14 @@ const layouts = {
     magazine: lazy(() => import("./layouts/magazine/MagazineLayout")),
 }
 
+// when the server wrote the event into the page, it also wrote the title and the icon
+const pageEvent = getPageEvent()
+// before the first render, so the first paint already has the event's colors
+if (pageEvent) applyEventTheme(pageEvent)
+
 function App() {
-    const [event, setEvent] = useState<IEvent | any>(null)
-    const [layout, setLayout] = useState<EventLayout>("classic")
+    const [event, setEvent] = useState<IEvent | any>(pageEvent)
+    const [layout, setLayout] = useState<EventLayout>(() => pageEvent ? getEventLayout(pageEvent) : "classic")
     const [existPage, setExistPage] = useState<string>("Home")
     const {codeName} = useParams();
 
@@ -46,7 +52,7 @@ function App() {
     }, [event?.gtmId])
 
     useEffect(() => {
-        getJsonFromApi().then()
+        if (!pageEvent) getJsonFromApi().then()
     }, [])
 
     useEffect(() => {
@@ -83,7 +89,7 @@ function App() {
         const blob = new Blob([JSON.stringify(myDynamicManifest)], {type: 'application/json'});
         const manifestURL = URL.createObjectURL(blob);
         document.querySelector('#my-manifest-placeholder')?.setAttribute('href', manifestURL);
-        document.title = event.description
+        if (!pageEvent) document.title = event.description
 
         return () => URL.revokeObjectURL(manifestURL)
     }, [event, codeName])
@@ -109,8 +115,8 @@ function App() {
     if (!event) return loader
 
     const Layout = layout !== "classic" && layouts[layout]
-    if (Layout) return <Suspense fallback={loader}>
-        <Favicon url={event.logo}></Favicon>
+    if (Layout) return <Suspense fallback={pageEvent ? null : loader}>
+        {!pageEvent && <Favicon url={event.logo}></Favicon>}
         <Layout event={event}/>
     </Suspense>
 
@@ -120,7 +126,7 @@ function App() {
     return (
         <>
             <ScrollToTop/>
-            <Favicon url={event.logo}></Favicon>
+            {!pageEvent && <Favicon url={event.logo}></Favicon>}
             <div className="App">
                 <AppHeader event={event} existPage={existPage}/>
                 <main className="app-main">
